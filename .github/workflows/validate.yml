@@ -1,0 +1,47 @@
+name: Validate skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: selftest (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Core regression checks
+        run: python -X utf8 -B scripts/selftest.py
+      - name: Contract regression checks
+        run: python -X utf8 -B scripts/selftest_contract.py
+      - name: I/O regression checks
+        run: python -X utf8 -B scripts/selftest_io.py
+      - name: Export synthetic example
+        run: python -X utf8 -B scripts/build_testcase_workbook.py --input examples/minimal.json --output outputs/example.xlsx
+
+  validate:
+    name: validate
+    if: always()
+    needs: selftest
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require all test environments to pass
+        run: test "${{ needs.selftest.result }}" = "success"
