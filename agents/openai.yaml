@@ -1,4 +1,4 @@
 interface:
   display_name: "功能测试用例设计与交付"
   short_description: "功能用例按模块连续编写、组内按章节，E2E集中置后并交付单页Excel"
-  default_prompt: "使用 $testcase-design-board，逐模块设计功能用例并按原文章节排列组内场景，跨模块业务链路归为 E2E 并集中置后，检查后交付仅含测试用例 sheet 的 Excel。"
+  default_prompt: "使用 $testcase-design-assistant，逐模块设计功能用例并按原文章节排列组内场景，跨模块业务链路归为 E2E 并集中置后，检查后交付仅含测试用例 sheet 的 Excel。"

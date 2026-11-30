@@ -1,10 +1,10 @@
-# testcase-design-board
+# testcase-design-assistant
 
 将需求文档整理为 TMP 测试要点及功能、端到端测试用例，默认输出一个 `测试用例` sheet 的 Excel。支持已有用例修订、归并与用户要求的复评；不执行产品测试，也不生成自动化测试脚本。
 
 ## 使用许可与公开协作
 
-本公开协作版本已获权利人授权，由 [@MyTester-zhang](https://github.com/MyTester-zhang) 在本仓库发布和维护，并接受外部 PR。任何人可查看、下载、Fork，并为提交 PR 修改 Fork；具体范围见 [LICENSE.txt 第五节](LICENSE.txt)。现有商业使用授权要求继续有效，公开可见不等于无限制使用或再分发。
+本公开协作版本已获权利人授权，由 [@QAFlowStudio](https://github.com/QAFlowStudio) 在本仓库发布和维护，并接受外部 PR。任何人可查看、下载、Fork，并为提交 PR 修改 Fork；具体范围见 [LICENSE.txt 第五节](LICENSE.txt)。现有商业使用授权要求继续有效，公开可见不等于无限制使用或再分发。
 
 欢迎通过 Issue 讨论问题，或 Fork 后提交面向 `main` 的 PR，详见 [贡献指南](CONTRIBUTING.md)。外部贡献者不获得主仓库写权限，PR 由仓库所有者审核和合并；不启用自动合并。`CODEOWNERS` 用于标记审核责任人，实际合并权限由 GitHub 仓库访问权限和分支规则控制。
 
@@ -12,7 +12,7 @@
 
 ## 本地安装与使用
 
-仅适用于已获得有效使用授权的主体。在 Codex 的技能目录中保留 `testcase-design-board/` 整个相对结构；常见目录为 `$CODEX_HOME/skills/`，未设置时为用户目录下的 `.codex/skills/`。任务工作目录须位于安装目录之外。用 `$testcase-design-board` 指定本技能，或由 Codex 根据请求自动发现；未禁用自动发现。
+仅适用于已获得有效使用授权的主体。在 Codex 的技能目录中保留 `testcase-design-assistant/` 整个相对结构；常见目录为 `$CODEX_HOME/skills/`，未设置时为用户目录下的 `.codex/skills/`。任务工作目录须位于安装目录之外。用 `$testcase-design-assistant` 指定本技能，或由 Codex 根据请求自动发现；未禁用自动发现。
 
 新设计唯一必填输入是需求文档，模板选填。功能用例按一级模块连续成组，模块按需求首次来源位置排序，组内遵循章节/条目；E2E 集中置后。默认九列、前提条件一行、每步骤一行且默认 NOT RUN，仅一个“测试用例”sheet。标题≤150字符、前提整格≤100字符。内部 JSON 保存来源与追溯并执行分组校验；业务分类仍需内容自检。用户模板支持范围见 SKILL.md。
 
@@ -57,10 +57,10 @@ python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest_io.py')
 
 ## 通过 GitHub 维护
 
-仓库地址：https://github.com/MyTester-zhang/testcase-design-board 。在技能目录的父目录中执行以下命令，可将仓库克隆为技能目录；已有同名目录时先备份并检查本地改动，不要直接覆盖：
+仓库地址：https://github.com/QAFlowStudio/testcase-design-assistant 。在技能目录的父目录中执行以下命令，可将仓库克隆为技能目录；已有同名目录时先备份并检查本地改动，不要直接覆盖：
 
 ```sh
-git clone https://github.com/MyTester-zhang/testcase-design-board.git
+git clone https://github.com/QAFlowStudio/testcase-design-assistant.git
 ```
 
 后续在该仓库目录运行 `git pull --ff-only` 获取已合并更新。开发请新建分支并提交 PR，保持任务输入和输出位于仓库外部。GitHub Actions 对 PR 和 `main` 运行现有回归测试及虚构示例导出，覆盖 Windows / Linux、Python 3.10 / 3.13；验证是否通过以对应运行记录为准。

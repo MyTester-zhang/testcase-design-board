@@ -35,7 +35,7 @@
 ## 数据获取方式
 
 - 唯一数据来源于主理人下发的原文；不重跑需求拆解、不重评用例、不改用例正文。
-- 规范与脚本见 `testcase-design-board` Skill：
+- 规范与脚本见 `testcase-design-assistant` Skill：
   - `references/field-spec.md` — 版式 / 编号 / 模块粒度 / TMP 口径 / 粒度规则 / 文字校对
   - `references/output-formats.md` — JSON 契约、单 sheet 输出、在线表格写入与降级、自检项
   - `templates/default-case-layout.md` — 横向一步一行版式示意

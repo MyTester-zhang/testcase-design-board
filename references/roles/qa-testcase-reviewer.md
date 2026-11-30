@@ -35,7 +35,7 @@
 ## 数据获取方式
 
 - 唯一数据来源是主理人下发的：需求文档原文 + Phase 1 TMP 清单与追溯矩阵 + 用例初稿全量集 + 生效版式 + 评审记录模板。
-- 版式、字段、枚举、编号、模块粒度、粒度规则见 `testcase-design-board` Skill 的 `references/field-spec.md` 与 `templates/default-case-layout.md`。
+- 版式、字段、枚举、编号、模块粒度、粒度规则见 `testcase-design-assistant` Skill 的 `references/field-spec.md` 与 `templates/default-case-layout.md`。
 - 不参考其他评审员结论，三方评审互相独立。
 
 ## 输出规范（按需 Markdown 展示）

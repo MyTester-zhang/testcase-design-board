@@ -1,4 +1,4 @@
-功能测试用例设计团（testcase-design-board）商业使用许可
+功能测试用例设计团（testcase-design-assistant）商业使用许可
 
 版本：3.6.0
 版权所有 (c) 2026 保留所有权利。
@@ -28,7 +28,7 @@
 
 五、GitHub 公开协作补充授权（2026-11-30）
 
-1. 权利人授权由 GitHub 账号 MyTester-zhang 在 https://github.com/MyTester-zhang/testcase-design-board 公开发布和维护本包，并接受修改建议及 Pull Request（PR）。
+1. 权利人授权由 GitHub 账号 QAFlowStudio 在 https://github.com/QAFlowStudio/testcase-design-assistant 公开发布和维护本包，并接受修改建议及 Pull Request（PR）。
 2. 任何人可为查看、评审和向本仓库贡献之目的下载、克隆、Fork 本仓库，并在 Fork 中修改、保存和公开展示为提交 PR 所必要的衍生版本。应保留原版权、许可和来源声明，清楚标明修改，不得将 Fork 冒充官方版本。
 3. 提交者须拥有贡献内容所需权利，并同意维护者对该内容进行审核、修改、合并及按本文件许可发布。提交 PR 不授予提交者主仓库写入、审核通过或合并权限；是否合并由维护者决定。
 4. 本节仅在上述公开发布、Fork 与 PR 协作范围内作为第二节第 1、2 条的例外；不另行授予商业使用、转售、出租、付费打包或其他再分发权。第一节的使用授权要求和其余条款继续有效。
