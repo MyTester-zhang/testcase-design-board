@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "meta": {"requirement": "虚构示例表单", "title_contract": 1, "source_order_contract": 1},
+  "requirements": [
+    {"需求编号": "REQ-001", "需求条目": "示例表单提交名称演示条目后在列表显示该名称", "所属模块": "示例表单", "优先级": "P1", "来源章节": "一、示例表单", "章节顺序": 1, "条目顺序": 1, "title_locations": [{"menu": "示例", "page_module": "表单"}]}
+  ],
+  "tmps": [
+    {"要点编号": "TMP-001", "测试要点": "提交名称演示条目后列表显示该名称", "所属模块": "示例表单", "校验方向": "正向", "设计方法": "等价类", "优先级": "P1", "关联需求": ["REQ-001"], "关联用例": ["TC-001"]}
+  ],
+  "cases": [
+    {
+      "用例编号": "TC-001",
+      "用例标题": "提交按钮_提交演示条目后列表显示该名称",
+      "所属模块": "示例表单",
+      "优先级": "P1",
+      "用例类型": "功能用例",
+      "_order_requirement_id": "REQ-001",
+      "_polarity": "正向",
+      "_testpoints": ["TMP-001"],
+      "_title_path": {"kind": "functional", "menu": "示例", "page_module": "表单", "element": "提交按钮", "testpoint": "提交演示条目后列表显示该名称"},
+      "preconditions": ["示例表单已打开"],
+      "steps": [
+        {"step": "在名称输入框填写演示条目并点击提交按钮", "expected": "列表显示名称为演示条目的记录"}
+      ]
+    }
+  ],
+  "open_questions": []
+}
