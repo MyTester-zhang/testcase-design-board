@@ -48,6 +48,8 @@
 
 TMP 字段与写法见 `references/field-spec.md` §3；页签结构见 `references/output-formats.md` §2。
 
+TMP 之前先按 [原文覆盖核对](coverage-checks.md) 声明对象与检查项，TMP/用例再逐格承接。最终核对原文枚举、通用规则的适用对象及每格真实动作/断言，不能把“每条 TMP 有用例”当成“每种对象都已验证”。
+
 ## 三、用例粒度规则（本规范的专业核心）
 
 ### 3.1 正向用例与 TMP 的关系

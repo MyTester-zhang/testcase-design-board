@@ -37,6 +37,7 @@ from build_testcase_workbook import (
     template_support,
 )
 from case_contract import validate_export_sheet, title_contract_summary
+from coverage_contract import coverage_summary
 
 
 def _sheet_rows(sheet: dict) -> list[list[str]]:
@@ -109,6 +110,7 @@ def build(
         "coverage": {
             "requirements": requirement_coverage(reqs, tmps) if reqs else {},
             "combos": combination_coverage(tmps),
+            "scope_evidence": coverage_summary(data),
         },
         "sheets": payload,
         "write_hint": (

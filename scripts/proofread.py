@@ -334,7 +334,7 @@ def case_texts(data: dict) -> Iterable[tuple[str, str]]:
         # 用「第 N 条」而不是 cases[N]：N 是从 1 开始计数的，写成下标会误导定位
         prefix = f"第 {i} 条用例 {cid}".strip()
         yield from ((f"{prefix} · {p}", t) for p, t in _walk(case, ""))
-    for key in ("requirements", "tmps", "reviews", "rework", "open_questions", "red_team"):
+    for key in ("requirements", "tmps", "reviews", "rework", "open_questions", "red_team", "coverage_cells"):
         for sub_path, text in _walk(data.get(key) or [], ""):
             location = f"{key}{sub_path}" if sub_path.startswith("[") else f"{key}.{sub_path}"
             yield location, text

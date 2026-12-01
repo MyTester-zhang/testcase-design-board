@@ -14,6 +14,7 @@ import zipfile
 import build_testcase_workbook as B
 import export_feishu_rows as F
 from case_contract import compose_title, precondition_cell, title_scope, validate_export_sheet
+from coverage_contract import coverage_summary
 from design_validation import DesignValidationError
 from selftest import base_data
 
@@ -30,6 +31,34 @@ def sample():
             "page_module":"结算" if c["_testpoints"] == ["TMP-001"] else "券管理",
             "element":"优惠券", "testpoint":c["用例标题"]}
     refresh(d)
+    return d
+
+
+def coverage_sample():
+    """Synthetic requirement with three explicit object branches, not user data."""
+    d = {"schema_version": 1,
+         "meta": {"requirement": "虚构条目查询", "title_contract": 1,
+                  "source_order_contract": 1, "coverage_contract": 1},
+         "requirements": [{"需求编号": "REQ-001", "需求条目": "三类条目均可按名称查询并显示名称",
+             "所属模块": "条目查询", "优先级": "P1", "来源章节": "二、条目查询", "章节顺序": 2, "条目顺序": 1,
+             "coverage_scopes": [{"id": "SCOPE-001", "source": "虚构需求 §2：甲类、乙类、丙类条目均可按名称查询并显示名称",
+                 "objects": ["甲类条目", "乙类条目", "丙类条目"], "checks": ["按名称查询", "显示名称"]}]}],
+         "tmps": [], "cases": [], "open_questions": [], "coverage_cells": []}
+    for n, label in enumerate(("甲", "乙", "丙"), 1):
+        cid, tid = f"TC-{n:03d}", f"TMP-{n:03d}"
+        obj, name = label + "类条目", "演示" + label
+        point = obj + "按名称查询后显示匹配名称"
+        d["tmps"].append({"要点编号": tid, "测试要点": point, "所属模块": "条目查询", "校验方向": "正向",
+            "设计方法": "等价类", "优先级": "P1", "关联需求": ["REQ-001"], "关联用例": [cid]})
+        d["cases"].append({"用例编号": cid, "用例标题": point, "所属模块": "条目查询", "优先级": "P1",
+            "用例类型": "功能用例", "_order_requirement_id": "REQ-001", "_polarity": "正向", "_testpoints": [tid],
+            "_title_path": {"kind": "no_element", "testpoint": point},
+            "preconditions": [obj + "存在名称为" + name + "的记录"],
+            "steps": [{"step": "在" + obj + "搜索框输入" + name + "并查询", "expected": "查询结果包含" + name},
+                      {"step": "查看" + name + "的名称", "expected": "名称显示为" + name}]})
+        for step, check in enumerate(("按名称查询", "显示名称"), 1):
+            d["coverage_cells"].append({"scope_id": "SCOPE-001", "object": obj, "check": check,
+                "status": "covered", "evidence": [{"case_id": cid, "steps": [step]}]})
     return d
 
 
@@ -89,6 +118,134 @@ class ContractTests(unittest.TestCase):
                 export()
             self.assertIn(code, [e["code"] for e in caught.exception.errors])
             self.assertTrue(all(e["location"] for e in caught.exception.errors))
+
+    def test_scope_coverage_blocks_missing_object_despite_full_req_tmp_links(self):
+        d = coverage_sample()
+        d["cases"] = d["cases"][:1]
+        d["tmps"] = d["tmps"][:1]
+        d["coverage_cells"] = d["coverage_cells"][:2]
+        cases = [B.normalize_case(c) for c in d["cases"]]
+        tmps = B.collect_tmps(d, cases)
+        reqs = B.collect_requirements(d, tmps, cases)
+        self.assertEqual(B.requirement_coverage(reqs, tmps)["rate"], 100)
+        self.blocked(d, "coverage_missing")
+        with self.assertRaises(DesignValidationError) as caught:
+            B.prepare_design(d, skip_proofread=True)
+        missing = [e["location"] for e in caught.exception.errors if e["code"] == "coverage_missing"]
+        self.assertEqual(len(missing), 4)
+        self.assertTrue(any("乙类条目" in loc for loc in missing))
+        self.assertTrue(any("丙类条目" in loc for loc in missing))
+
+    def test_scope_coverage_real_xlsx_online_and_legacy_summary(self):
+        d = coverage_sample()
+        online = F.build(d, None, "")
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "coverage.xlsx"
+            result = B.build(d, str(output), None)
+            self.assertEqual(result["coverage"]["scope_evidence"], online["coverage"]["scope_evidence"])
+            self.assertEqual(result["coverage"]["scope_evidence"]["bound_cells"], 6)
+            self.assertEqual(result["sheets"], ["测试用例"])
+            self.assertEqual(len(result["fields"]), 9)
+        legacy = sample()
+        self.assertEqual(F.build(legacy, None, "")["coverage"]["scope_evidence"]["mode"], "legacy_not_checked")
+
+    def test_scope_coverage_validates_declarations_and_cannot_drop_marker(self):
+        mutations = [
+            (lambda d: d["meta"].pop("coverage_contract"), "coverage_contract"),
+            (lambda d: d["meta"].update(coverage_contract=True), "coverage_contract"),
+            (lambda d: d["requirements"][0].pop("coverage_scopes"), "coverage_scope"),
+            (lambda d: d["requirements"][0]["coverage_scopes"][0].update(source=""), "coverage_scope"),
+            (lambda d: d["requirements"][0]["coverage_scopes"][0].update(objects=["甲类条目", "甲类条目"]), "coverage_scope"),
+            (lambda d: d["requirements"][0]["coverage_scopes"].append(copy.deepcopy(d["requirements"][0]["coverage_scopes"][0])), "coverage_scope"),
+            (lambda d: d.update(coverage_cells=None), "coverage_cells"),
+            (lambda d: d["coverage_cells"].append(copy.deepcopy(d["coverage_cells"][0])), "coverage_cell"),
+            (lambda d: d["coverage_cells"][0].update(object="未知条目"), "coverage_cell"),
+            (lambda d: d["coverage_cells"][0].update(status="uncovered"), "coverage_unbound"),
+        ]
+        for mutate, code in mutations:
+            with self.subTest(code=code, mutate=mutate):
+                d = coverage_sample()
+                mutate(d)
+                self.blocked(d, code)
+
+    def test_scope_coverage_requires_real_step_evidence_and_trace(self):
+        mutations = [
+            [], [{"case_id": "TC-999", "steps": [1]}],
+            [{"case_id": "TC-001", "steps": []}], [{"case_id": "TC-001", "steps": [0]}],
+            [{"case_id": "TC-001", "steps": [3]}], [{"case_id": "TC-001", "steps": [True]}],
+            [{"case_id": "TC-001", "steps": [1, 1]}],
+        ]
+        for evidence in mutations:
+            with self.subTest(evidence=evidence):
+                d = coverage_sample()
+                d["coverage_cells"][0]["evidence"] = evidence
+                self.blocked(d, "coverage_evidence")
+        d = coverage_sample()
+        other = copy.deepcopy(d["requirements"][0])
+        other.update(需求编号="REQ-002", 需求条目="另一类条目可查询", 条目顺序=2)
+        other["coverage_scopes"][0].update(id="SCOPE-002", objects=["丁类条目"], checks=["按名称查询"])
+        d["requirements"].append(other)
+        # A legitimate second REQ/TMP path does not allow using REQ-001 evidence for it.
+        d["tmps"][2]["关联需求"] = ["REQ-002"]
+        d["cases"][2]["_order_requirement_id"] = "REQ-002"
+        d["coverage_cells"] = d["coverage_cells"][:4] + [dict(
+            scope_id="SCOPE-001", object="丙类条目", check=check, status="covered",
+            evidence=[{"case_id": "TC-001", "steps": [1]}]) for check in ("按名称查询", "显示名称")]
+        d["coverage_cells"].append(dict(scope_id="SCOPE-002", object="丁类条目", check="按名称查询",
+            status="covered", evidence=[{"case_id": "TC-001", "steps": [1]}]))
+        self.blocked(d, "coverage_evidence")
+
+    def test_scope_coverage_pending_excluded_remain_in_denominator(self):
+        d = coverage_sample()
+        d["cases"] = d["cases"][:1]
+        d["tmps"] = d["tmps"][:2]
+        d["tmps"][1].update(设计状态="待确认", 关联疑点=["Q001"], 关联用例=[])
+        d["open_questions"] = [{"id": "Q001", "question": "乙类条目的查询范围尚未明确"}]
+        d["red_team"] = [{"编号": "RT-001", "场景描述": "丙类条目的查询与名称展示",
+            "所属模块": "条目查询", "未测原因": "范围外", "关联需求": "REQ-001",
+            "风险等级": "低", "判定依据": "虚构任务本轮明确排除丙类条目", "处置建议": "后续纳入范围时补设计"}]
+        for cell in d["coverage_cells"][2:]:
+            cell.pop("evidence")
+            if cell["object"] == "乙类条目":
+                cell.update(status="pending", reason="查询范围未明确", question_ids=["Q001"])
+            else:
+                cell.update(status="excluded", reason="本轮明确排除丙类条目", red_team_id="RT-001")
+        B.prepare_design(d)
+        summary = coverage_summary(d)
+        self.assertEqual([summary[key] for key in ("declared_cells", "bound_cells", "pending_cells", "excluded_cells")], [6, 2, 2, 2])
+        self.assertEqual(summary["binding_rate"], 33.3)
+        for field in ("question_ids", "reason"):
+            bad = copy.deepcopy(d)
+            bad["coverage_cells"][2].pop(field)
+            self.blocked(bad, "coverage_disposition")
+        bad = copy.deepcopy(d)
+        bad["coverage_cells"][4]["red_team_id"] = "RT-999"
+        self.blocked(bad, "coverage_disposition")
+
+    def test_scope_coverage_missing_cells_protect_existing_output(self):
+        d = coverage_sample()
+        d["coverage_cells"].pop()
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "keep.xlsx"
+            output.write_bytes(b"previous workbook")
+            with self.assertRaises(DesignValidationError):
+                B.build(d, str(output), None, skip_proofread=True)
+            self.assertEqual(output.read_bytes(), b"previous workbook")
+
+    def test_scope_coverage_expands_only_declared_applicable_pairs(self):
+        d = coverage_sample()
+        # A document can require two checks for A/C, but only querying for B.
+        scope = d["requirements"][0]["coverage_scopes"][0]
+        scope["objects"] = ["甲类条目", "丙类条目"]
+        d["requirements"][0]["coverage_scopes"].append({"id": "SCOPE-002",
+            "source": "虚构需求补充：乙类条目本轮只要求按名称查询", "objects": ["乙类条目"], "checks": ["按名称查询"]})
+        d["coverage_cells"] = [cell for cell in d["coverage_cells"]
+                               if not (cell["object"] == "乙类条目" and cell["check"] == "显示名称")]
+        for cell in d["coverage_cells"]:
+            if cell["object"] == "乙类条目":
+                cell["scope_id"] = "SCOPE-002"
+        B.prepare_design(d)
+        self.assertEqual(coverage_summary(d)["declared_cells"], 5)
 
     def test_requirement_scope_and_case_count_independence(self):
         d=sample()
