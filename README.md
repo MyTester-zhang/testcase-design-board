@@ -20,6 +20,8 @@
 
 最小示例 [examples/minimal.json](examples/minimal.json) 全由虚构规则构造：示例表单接收名称“演示条目”，提交后在列表显示该名称；无企业、账号、手机号或真实业务文档。它演示 schema_version 1 和 title_contract 1，并非实际产品需求。
 
+新设计还启用 coverage_contract 1：先从原文建立对象/检查项范围，再逐格关联实际用例步骤，缺格或无效证据阻断导出；待确认和不设计分别留据，矩阵只保存在内部 JSON。旧 schema-v1 无矩阵时仍可导出，但摘要显示未核验；结构校验不能证明原文提取和动作/断言语义完整。详见 [原文覆盖核对](references/coverage-checks.md)。
+
 从安装目录之外的任务目录执行，以下变量指向实际安装目录：
 
 ```powershell

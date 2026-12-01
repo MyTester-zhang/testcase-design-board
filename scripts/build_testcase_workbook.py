@@ -40,6 +40,7 @@ from design_validation import (
 )
 from proofread import mask_literals, proofread_data
 from case_contract import precondition_cell, prepare_titles, validate_export_sheet, title_contract_summary
+from coverage_contract import validate_coverage, coverage_summary
 from xlsx_writer import col_letter, compute_widths, write_xlsx
 
 MAIN_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
@@ -1803,6 +1804,7 @@ def prepare_design(data: dict, *, skip_proofread: bool = False) -> tuple:
     tmps = collect_tmps(data, cases)
     reqs = collect_requirements(data, tmps, cases)
     validate_design(data, cases, tmps, reqs)
+    validate_coverage(data, cases, tmps, reqs)
     validate_source_order(data, cases, tmps)
     prepare_titles(data, cases, tmps)
     proof = (
@@ -1874,6 +1876,7 @@ def build(
         "coverage": {
             "requirements": req_cov,
             "combos": combination_coverage(tmps),
+            "scope_evidence": coverage_summary(data),
         },
         "red_team": {
             "total": len(redteam),

@@ -15,6 +15,7 @@ provenance/README.source.md
 references/autonomous-delivery.md
 references/codex-runtime.md
 references/codex-workflow.md
+references/coverage-checks.md
 references/design-depth.md
 references/design-standard.md
 references/field-spec.md
@@ -28,6 +29,7 @@ references/roles/testcase-delivery-editor.md
 references/writing-rules.md
 scripts/build_testcase_workbook.py
 scripts/case_contract.py
+scripts/coverage_contract.py
 scripts/design_validation.py
 scripts/export_feishu_rows.py
 scripts/migrate_legacy_json.py

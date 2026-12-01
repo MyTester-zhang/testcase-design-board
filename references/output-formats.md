@@ -18,6 +18,8 @@
 
 ## 1. 数据契约 `cases.json`
 
+新设计另设置 `meta.coverage_contract: 1`，每条 requirements 记录包含 coverage_scopes，根对象包含 coverage_cells。完整字段、处置与兼容规则见 [原文范围与覆盖核对](coverage-checks.md)；下方示意片段展示原有字段，尚非包含所有新契约的可运行样例。可运行数据见 `examples/minimal.json`。
+
 默认新设计不生成评审与修订记录，`reviews`、`rework` 省略或为空。下方对应字段仅展示用户明确要求评审、复评或按意见修订时的数据结构，不代表默认阶段或必填数据。
 
 ```json

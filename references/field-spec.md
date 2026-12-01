@@ -218,6 +218,8 @@ H 列每步一个执行结果。通过率=PASS步骤数/四状态步骤总数，
 
 ## 12. 需求追溯（内部数据）
 
+追溯之外，新设计按 [原文覆盖核对](coverage-checks.md) 在 REQ 的 coverage_scopes 声明对象/检查项，在内部 coverage_cells 关联实际用例步骤或待确认/差集依据，启用 `meta.coverage_contract=1`。逐格检查和原文枚举复核互补，已有 REQ/TMP 关联率不能代替它们；不新增主表列或 sheet。
+
 **需求 → TMP → 用例** 的三级追溯保存在内部 JSON 中。下表仅作字段及统计口径参考，不输出需求追溯 sheet。
 
 新设计保留 `来源章节`、`章节顺序`、`条目顺序` 和一级模块；每例 `_order_requirement_id` 指向实际关联的主要需求。功能用例锚点属于本模块，排序为功能模块组、模块内章节、E2E 组。`meta.source_order_contract=1` 启用校验；修订保留编号，明确要求重编号时同步更新所有引用。

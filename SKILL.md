@@ -4,7 +4,7 @@ description: "基于需求文档设计 TMP、功能及端到端测试用例；�
 license: "使用许可见 LICENSE.txt。"
 metadata:
   source-version: "3.6.0"
-  codex-adaptation: "14"
+  codex-adaptation: "15"
 ---
 
 # 功能测试用例设计与交付
@@ -47,6 +47,7 @@ Excel 和在线表格行数据仅输出一个 `测试用例` sheet。需求、TM
 ## 按需读取
 
 - 完整新设计：先读 [设计规范](references/design-standard.md) 与 [Codex 工作流程](references/codex-workflow.md)，每个阶段再读对应角色。
+- 新设计、补漏及覆盖分析：读 [原文范围与覆盖核对](references/coverage-checks.md)。先声明原文的对象与检查项，再逐格关联实际用例步骤，避免仅某类对象有用例却因 TMP 关联完整而误判无遗漏。
 - 字段、TMP、数量、追溯或覆盖问题：读 [字段规范](references/field-spec.md)。TMP 为关联验证目标，一个 TMP 可按独立数据、边界或入口派生多条用例；单条正向用例只覆盖一个可独立执行的正向测试点，不将 TMP 数量等同于用例数量。
 - 组装 JSON、导出或核对布局：读 [数据与输出契约](references/output-formats.md) 和 [Codex 执行方式](references/codex-runtime.md)。这些文档的 JSON 片段用于说明字段，并不都是可直接交付的完整数据；实际数据仍须校对与核验。
 - 复评、局部修订、只做 TMP、压量：从 [工作流程路由](references/codex-workflow.md) 选择所需阶段，不加载无关角色。
@@ -61,6 +62,7 @@ Excel 和在线表格行数据仅输出一个 `测试用例` sheet。需求、TM
 ## 生成、验证与交付
 
 - 读取实际输入后生成 `cases.json`：新设计设置 `meta.source_order_contract: 1`，使用 `schema_version: 1`，显式提供 requirements/tmps/cases/open_questions 四个数组；REQ 保留来源章节、章节顺序、条目顺序和一级模块，用例用 `_order_requirement_id` 指向其主要来源需求。功能用例锚点应属于本模块，并由 TMP→REQ 实际承接。详见 [模块与来源排序契约](references/output-formats.md#模块与来源排序契约)。
+- 新设计同时设置 `meta.coverage_contract: 1`，先在 REQ 声明 `coverage_scopes`，再维护内部 `coverage_cells` 的逐格步骤证据、待确认或不设计依据。导出前按原文→范围、范围→实际动作与断言两遍自检；共有规则不能自动用单一对象代表所有对象。机器仅校验已声明范围和引用，不证明原文提取或业务语义完整。
 - 输入整理、角色产出和日志放任务工作区 `work/`；用户交付物放任务工作区 `outputs/`，或用户明确指定的位置。不要向已安装 skill 目录写入任务数据。
 - 使用 [执行方式](references/codex-runtime.md) 中的 Python 命令，以实际 skill 目录的绝对脚本路径执行。按当前操作系统选择可用的 Python 命令与换行方式。
 - 生成器会统一执行结构、追溯与文字校验，无需例行额外跑一次相同校对；需要定位文字问题时单独运行校对命令。正式交付禁止 `--skip-proofread`。按自动交付原则在有限回合内修复有依据的问题，核对语义、实际场景承接、预期依据和引用准确性；词典与规则检查不证明零错误。关键字段缺失、重复编号、悬空/矛盾关联及非法组合映射属于 `errors`，非零退出且不写文件；`warnings` 为需判断的质量提示，逐项核对；`advisories` 是数量参考提示，不要求清零，不作交付门槛。校对结果注明检测范围与未覆盖限制。
