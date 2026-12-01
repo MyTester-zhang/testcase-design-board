@@ -16,7 +16,7 @@
 
 新设计唯一必填输入是需求文档，模板选填。功能用例按一级模块连续成组，模块按需求首次来源位置排序，组内遵循章节/条目；E2E 集中置后。默认九列、前提条件一行、每步骤一行且默认 NOT RUN，仅一个“测试用例”sheet。标题≤150字符、前提整格≤100字符。内部 JSON 保存来源与追溯并执行分组校验；业务分类仍需内容自检。用户模板支持范围见 SKILL.md。
 
-运行要求为 **Python 3.10+**，生成器与自测仅使用标准库，无需 pip 运行依赖。维护验证工具 `skill-creator/scripts/quick_validate.py` 来自单独安装的 skill-creator，并非本包脚本；其 PyYAML 是开发工具依赖，可装在独立虚拟环境中，不要为运行生成器全局安装。当前维护验证环境为 Windows / Python 3.13；Python 3.10 语法静态检查通过，最低版本运行及 macOS/Linux 尚需相应环境验证。
+运行要求为 **Python 3.10+**，生成器与自测仅使用标准库，无需 pip 运行依赖。维护验证工具 `skill-creator/scripts/quick_validate.py` 来自单独安装的 skill-creator，并非本包脚本；其 PyYAML 是开发工具依赖，可装在独立虚拟环境中，不要为运行生成器全局安装。本地维护验证环境为 Windows / Python 3.13；GitHub Actions 已验证 Windows / Linux、Python 3.10 / 3.13 的自测与示例导出，macOS 尚未验证。
 
 最小示例 [examples/minimal.json](examples/minimal.json) 全由虚构规则构造：示例表单接收名称“演示条目”，提交后在列表显示该名称；无企业、账号、手机号或真实业务文档。它演示 schema_version 1 和 title_contract 1，并非实际产品需求。
 
@@ -64,3 +64,5 @@ git clone https://github.com/QAFlowStudio/testcase-design-assistant.git
 ```
 
 后续在该仓库目录运行 `git pull --ff-only` 获取已合并更新。开发请新建分支并提交 PR，保持任务输入和输出位于仓库外部。GitHub Actions 对 PR 和 `main` 运行现有回归测试及虚构示例导出，覆盖 Windows / Linux、Python 3.10 / 3.13；验证是否通过以对应运行记录为准。
+
+`main` 的 PR 和检查要求对仓库所有者同样生效，不允许直接推送、强制推送或删除。外部贡献者通过 Fork 提交 PR，只有仓库所有者具有合并权限；本地开发步骤见 [贡献指南](CONTRIBUTING.md)。
