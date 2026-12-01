@@ -1,5 +1,5 @@
 ---
-name: testcase-design-board
+name: testcase-design-assistant
 description: "基于需求文档设计 TMP、功能及端到端测试用例；功能用例按模块连续编排，模块内遵循原文章节，E2E 集中放后，交付单页 Excel。支持修订、归并压量和用户要求的复评；仅对阻断预期的歧义作必要澄清，不生成或执行自动化脚本。"
 license: "使用许可见 LICENSE.txt。"
 metadata:

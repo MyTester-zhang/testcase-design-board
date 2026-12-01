@@ -8,9 +8,9 @@ Windows 先检查 `python --version`，要求 Python 3.10+。不可用时检查 
 
 ```powershell
 if ($env:CODEX_HOME) {
-  $boardSkillRoot = Join-Path $env:CODEX_HOME 'skills/testcase-design-board'
+  $boardSkillRoot = Join-Path $env:CODEX_HOME 'skills/testcase-design-assistant'
 } else {
-  $boardSkillRoot = Join-Path $env:USERPROFILE '.codex/skills/testcase-design-board'
+  $boardSkillRoot = Join-Path $env:USERPROFILE '.codex/skills/testcase-design-assistant'
 }
 $boardTaskRoot = (Get-Location).Path
 $boardData = Join-Path $boardTaskRoot 'work/cases.json'

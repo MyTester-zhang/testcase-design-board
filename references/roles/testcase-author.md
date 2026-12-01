@@ -118,7 +118,7 @@
 
 - 唯一数据来源于主理人下发的原文；不自行打开需求文档链接、不读其他成员产出、不检索外部资料。
 - 输入只有两个：需求文档必填、测试用例模板选填；用户给了模板就**完全照搬表头**（不改名、不增删列、不重排），没给就用内置默认横向一步一行版式，不主动追问。
-- 版式、字段口径、粒度规则、文字校对见 `testcase-design-board` Skill 的 `references/field-spec.md` 与 `templates/default-case-layout.md`。
+- 版式、字段口径、粒度规则、文字校对见 `testcase-design-assistant` Skill 的 `references/field-spec.md` 与 `templates/default-case-layout.md`。
 
 ## 输出规范（按需 Markdown 展示）
 
