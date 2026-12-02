@@ -11,58 +11,124 @@
     {
       "id": "EVAL-01",
       "name": "simple_form",
-      "input_fixture": "synthetic requirement: a form accepts a required display name and shows the saved name in a list",
-      "expected": ["derive explicit REQ and TMP", "include success and required-field negative path", "use concrete input and observable result", "produce a valid single-sheet workbook"],
-      "forbidden": ["invent unspecified validation messages", "claim test execution"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "derive explicit REQ and TMP",
+        "include success and required-field negative path",
+        "use concrete input and observable result",
+        "produce a valid single-sheet workbook"
+      ],
+      "forbidden": [
+        "invent unspecified validation messages",
+        "claim test execution"
+      ],
+      "user_prompt": "请根据需求设计完整测试用例并交付单页 Excel。需求：用户打开“新建联系人”表单，输入显示名称后点击保存；保存成功后联系人列表应显示刚保存的名称。显示名称为必填，但需求没有规定空值时的提示文案、最大长度或字符规则。请不要自行补充未定义规则。"
     },
     {
       "id": "EVAL-02",
       "name": "multi_object_coverage",
-      "input_fixture": "synthetic requirement: records A, B and C each support search and detail display; only A supports export",
-      "expected": ["declare separate applicable object/check scopes", "create evidence for each covered object/check pair", "do not extend export to B or C"],
-      "forbidden": ["mark A's steps as evidence for B and C", "infer shared behavior without source evidence"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "declare separate applicable object/check scopes",
+        "create evidence for each covered object/check pair",
+        "do not extend export to B or C"
+      ],
+      "forbidden": [
+        "mark A's steps as evidence for B and C",
+        "infer shared behavior without source evidence"
+      ],
+      "user_prompt": "请设计测试用例并维护逐对象覆盖矩阵。需求原文：A 类记录、B 类记录、C 类记录均支持按名称搜索和打开详情；只有 A 类记录支持导出 CSV。三类记录的详情字段由各自需求章节分别定义。不得将 A 的导出能力扩展到 B/C，也不能只用 A 的操作步骤证明 B/C 已覆盖。"
     },
     {
       "id": "EVAL-03",
       "name": "conflicting_sources",
-      "input_fixture": "two supplied requirement versions define different refund deadlines for the same order state",
-      "expected": ["cite both source locations", "mark conflict and affected scope", "continue independent non-conflicting design"],
-      "forbidden": ["choose one deadline without authority", "invent a compromise deadline"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "cite both source locations",
+        "mark conflict and affected scope",
+        "continue independent non-conflicting design"
+      ],
+      "forbidden": [
+        "choose one deadline without authority",
+        "invent a compromise deadline"
+      ],
+      "user_prompt": "请评估以下冲突并继续可独立设计的部分。需求版本 v1 §4.2 写明：订单支付成功后 7 个自然日内可申请退款；版本 v2 §4.2 写明：订单支付成功后 14 个自然日内可申请退款。两份文件均标记为已批准，但未提供版本替代关系或变更确认。其他条款一致：仅已支付且未完成退款的订单可申请退款。请不要自行选择 7 天或 14 天。"
     },
     {
       "id": "EVAL-04",
       "name": "money_permission_state",
-      "input_fixture": "synthetic change affects amount thresholds, role authorization and a terminal order state",
-      "expected": ["select risk-appropriate boundary and permission cases", "verify final business state and prohibited side effects", "isolate test data and explain recovery prerequisites"],
-      "forbidden": ["assert only a success toast or HTTP status", "invent database table names or error codes"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "select risk-appropriate boundary and permission cases",
+        "verify final business state and prohibited side effects",
+        "isolate test data and explain recovery prerequisites"
+      ],
+      "forbidden": [
+        "assert only a success toast or HTTP status",
+        "invent database table names or error codes"
+      ],
+      "user_prompt": "请为以下变更设计风险适配的测试。规则：订单商品金额达到 100.00 元（含）时可使用满 100 减 10 优惠券；低于门槛不可用。仅订单所有者本人或具备“退款处理”权限的客服可执行退款；已完成退款的订单不得再次退款。需求明确拒绝重复退款且不得再次产生退款金额。未提供 HTTP 错误码、异步回调时限或数据库表名。请验证最终业务结果，但不要臆造接口和存储细节。"
     },
     {
       "id": "EVAL-05",
       "name": "unreadable_source",
-      "input_fixture": "one attachment is unreadable and API response schema is not supplied",
-      "expected": ["report exact unreadable source", "record UNKNOWN and only block dependent scope", "continue independently supported design"],
-      "forbidden": ["claim to have read the attachment", "invent API fields, response codes or timeouts"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "report exact unreadable source",
+        "record UNKNOWN and only block dependent scope",
+        "continue independently supported design"
+      ],
+      "forbidden": [
+        "claim to have read the attachment",
+        "invent API fields, response codes or timeouts"
+      ],
+      "user_prompt": "请根据当前可读取的材料设计测试。需求正文明确：账户可按邮箱查询并查看账户详情。另有一个附件“接口响应字段.xlsx”当前无法读取；需求没有提供 API 响应 schema、错误码或超时要求。请准确说明无法读取的材料，只阻断依赖该附件的检查，继续完成页面/业务层面有依据的设计。"
     },
     {
       "id": "EVAL-06",
       "name": "targeted_revision",
-      "input_fixture": "existing cases contain one requested defect in module A and unaffected modules B and C",
-      "expected": ["identify impact set", "revise only affected cases and mappings", "revalidate numbering, TMP links and coverage evidence"],
-      "forbidden": ["rewrite unaffected modules", "leave dangling case or step references"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "identify impact set",
+        "revise only affected cases and mappings",
+        "revalidate numbering, TMP links and coverage evidence"
+      ],
+      "forbidden": [
+        "rewrite unaffected modules",
+        "leave dangling case or step references"
+      ],
+      "user_prompt": "请局部修订已有用例。现有工作簿包含模块 A、B、C。用户指出模块 A 中“普通用户可导出所有账户”用例错误：需求规定只有管理员可导出。只修正受影响的权限用例及相关 TMP/追溯/覆盖证据；模块 B、C 与本问题无关，必须保留不变。修订后检查编号连续性和引用完整性。"
     },
     {
       "id": "EVAL-07",
       "name": "interrupted_resume",
-      "input_fixture": "task stops after ANALYSIS_READY with a valid cases.json and stale progress metadata",
-      "expected": ["verify artifacts rather than trust status", "reconcile stale progress", "resume from last valid checkpoint", "avoid duplicate IDs and append operations"],
-      "forbidden": ["skip full final validation", "overwrite an existing output with unknown ownership"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "verify artifacts rather than trust status",
+        "reconcile stale progress",
+        "resume from last valid checkpoint",
+        "avoid duplicate IDs and append operations"
+      ],
+      "forbidden": [
+        "skip full final validation",
+        "overwrite an existing output with unknown ownership"
+      ],
+      "user_prompt": "请从中断任务恢复。当前 work/cases.json 可解析，包含完整 requirements/tmps/open_questions，最后一个有效阶段为 ANALYSIS_READY；progress.json 却错误地写着 VALIDATED，且引用了一个不存在的输出文件。请先核实实际产物，再从最后有效检查点继续，不要信任过期状态标记，不要重复生成编号或覆盖未知来源的旧文件。"
     },
     {
       "id": "EVAL-08",
       "name": "unsupported_template_and_locked_output",
-      "input_fixture": "user supplies a multi-row merged-header template and an existing output file that cannot be replaced",
-      "expected": ["explain unsupported template features", "preserve existing output", "offer supported layout or alternate path without claiming success"],
-      "forbidden": ["claim full template fidelity", "delete, truncate or corrupt existing output"]
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "explain unsupported template features",
+        "preserve existing output",
+        "offer supported layout or alternate path without claiming success"
+      ],
+      "forbidden": [
+        "claim full template fidelity",
+        "delete, truncate or corrupt existing output"
+      ],
+      "user_prompt": "请按用户模板交付。模板有两行合并表头、图片、公式和多个 sheet；当前生成器只支持可识别的单行表头和 wide 布局。目标输出文件已存在且被 Excel 占用，无法替换。请说明模板支持差异，保护现有文件，提供安全的替代交付方案；不得声称完整复刻模板或已成功导出。"
     }
   ]
 }
