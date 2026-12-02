@@ -67,6 +67,12 @@ class ProgressContractTests(unittest.TestCase):
         errors = validate_progress(data, self.root)
         self.assertTrue(any("contract_version" in error for error in errors))
 
+    def test_malformed_state_types_return_errors_not_exceptions(self):
+        data = dict(self.valid, status=[], last_valid_checkpoint={})
+        self.assertTrue(validate_progress(data, self.root))
+        blocked = dict(self.valid, status="BLOCKED", resume_status=[], blocked_items=[])
+        self.assertTrue(validate_progress(blocked, self.root))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
