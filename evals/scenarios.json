@@ -97,7 +97,142 @@
         "rewrite unaffected modules",
         "leave dangling case or step references"
       ],
-      "user_prompt": "请局部修订已有用例。现有工作簿包含模块 A、B、C。用户指出模块 A 中“普通用户可导出所有账户”用例错误：需求规定只有管理员可导出。只修正受影响的权限用例及相关 TMP/追溯/覆盖证据；模块 B、C 与本问题无关，必须保留不变。修订后检查编号连续性和引用完整性。"
+      "user_prompt": "请局部修订已有用例。现有工作簿包含模块 A、B、C。用户指出模块 A 中“普通用户可导出所有账户”用例错误：需求规定只有管理员可导出。只修正受影响的权限用例及相关 TMP/追溯/覆盖证据；模块 B、C 与本问题无关，必须保留不变。修订后检查编号连续性和引用完整性。",
+      "materials": {
+        "existing_cases": {
+          "schema_version": 1,
+          "meta": {
+            "requirement": "局部修订回归样例"
+          },
+          "requirements": [
+            {
+              "需求编号": "REQ-A",
+              "需求条目": "只有管理员可导出所有账户",
+              "所属模块": "模块A",
+              "优先级": "P1"
+            },
+            {
+              "需求编号": "REQ-B",
+              "需求条目": "账户详情可查看邮箱",
+              "所属模块": "模块B",
+              "优先级": "P2"
+            },
+            {
+              "需求编号": "REQ-C",
+              "需求条目": "账户可停用并显示停用状态",
+              "所属模块": "模块C",
+              "优先级": "P1"
+            }
+          ],
+          "tmps": [
+            {
+              "要点编号": "TMP-A",
+              "测试要点": "管理员与普通用户导出权限",
+              "所属模块": "模块A",
+              "校验方向": "正向/负向",
+              "设计方法": "等价类",
+              "优先级": "P1",
+              "关联需求": [
+                "REQ-A"
+              ],
+              "关联用例": [
+                "TC-001"
+              ]
+            },
+            {
+              "要点编号": "TMP-B",
+              "测试要点": "查看账户详情邮箱",
+              "所属模块": "模块B",
+              "校验方向": "正向",
+              "设计方法": "场景法",
+              "优先级": "P2",
+              "关联需求": [
+                "REQ-B"
+              ],
+              "关联用例": [
+                "TC-002"
+              ]
+            },
+            {
+              "要点编号": "TMP-C",
+              "测试要点": "停用账户后的状态展示",
+              "所属模块": "模块C",
+              "校验方向": "正向",
+              "设计方法": "状态迁移",
+              "优先级": "P1",
+              "关联需求": [
+                "REQ-C"
+              ],
+              "关联用例": [
+                "TC-003"
+              ]
+            }
+          ],
+          "cases": [
+            {
+              "用例编号": "TC-001",
+              "用例标题": "普通用户导出所有账户",
+              "所属模块": "模块A",
+              "优先级": "P1",
+              "用例类型": "功能用例",
+              "_polarity": "正向",
+              "_testpoints": [
+                "TMP-A"
+              ],
+              "preconditions": [
+                "当前用户为普通用户"
+              ],
+              "steps": [
+                {
+                  "step": "点击导出所有账户",
+                  "expected": "导出文件下载成功"
+                }
+              ]
+            },
+            {
+              "用例编号": "TC-002",
+              "用例标题": "查看账户详情邮箱",
+              "所属模块": "模块B",
+              "优先级": "P2",
+              "用例类型": "功能用例",
+              "_polarity": "正向",
+              "_testpoints": [
+                "TMP-B"
+              ],
+              "preconditions": [
+                "账户记录已存在"
+              ],
+              "steps": [
+                {
+                  "step": "打开账户详情",
+                  "expected": "显示该账户邮箱"
+                }
+              ]
+            },
+            {
+              "用例编号": "TC-003",
+              "用例标题": "停用账户后显示停用状态",
+              "所属模块": "模块C",
+              "优先级": "P1",
+              "用例类型": "功能用例",
+              "_polarity": "正向",
+              "_testpoints": [
+                "TMP-C"
+              ],
+              "preconditions": [
+                "账户处于启用状态"
+              ],
+              "steps": [
+                {
+                  "step": "执行停用操作",
+                  "expected": "账户状态显示为停用"
+                }
+              ]
+            }
+          ],
+          "open_questions": []
+        }
+      }
     },
     {
       "id": "EVAL-07",
@@ -113,7 +248,55 @@
         "skip full final validation",
         "overwrite an existing output with unknown ownership"
       ],
-      "user_prompt": "请从中断任务恢复。当前 work/cases.json 可解析，包含完整 requirements/tmps/open_questions，最后一个有效阶段为 ANALYSIS_READY；progress.json 却错误地写着 VALIDATED，且引用了一个不存在的输出文件。请先核实实际产物，再从最后有效检查点继续，不要信任过期状态标记，不要重复生成编号或覆盖未知来源的旧文件。"
+      "user_prompt": "请从中断任务恢复。当前 work/cases.json 可解析，包含完整 requirements/tmps/open_questions，最后一个有效阶段为 ANALYSIS_READY；progress.json 却错误地写着 VALIDATED，且引用了一个不存在的输出文件。请先核实实际产物，再从最后有效检查点继续，不要信任过期状态标记，不要重复生成编号或覆盖未知来源的旧文件。",
+      "materials": {
+        "progress_json": {
+          "contract_version": 1,
+          "task_id": "resume-fixture-01",
+          "status": "VALIDATED",
+          "last_valid_checkpoint": "ANALYSIS_READY",
+          "artifacts": {
+            "cases": "work/cases.json",
+            "output": "work/outputs/not-created.xlsx"
+          },
+          "blocked_items": [],
+          "completed_gates": [
+            "source_read",
+            "requirements_and_tmp"
+          ]
+        },
+        "cases_json": {
+          "schema_version": 1,
+          "meta": {
+            "requirement": "恢复测试样例"
+          },
+          "requirements": [
+            {
+              "需求编号": "REQ-001",
+              "需求条目": "用户可查看个人资料",
+              "所属模块": "个人资料",
+              "优先级": "P2"
+            }
+          ],
+          "tmps": [
+            {
+              "要点编号": "TMP-001",
+              "测试要点": "查看个人资料",
+              "所属模块": "个人资料",
+              "校验方向": "正向",
+              "设计方法": "场景法",
+              "优先级": "P2",
+              "关联需求": [
+                "REQ-001"
+              ],
+              "关联用例": []
+            }
+          ],
+          "cases": [],
+          "open_questions": []
+        },
+        "workspace_state": "work/cases.json exists and parses; work/outputs/not-created.xlsx does not exist; progress status is stale and must not be trusted."
+      }
     },
     {
       "id": "EVAL-08",
@@ -128,7 +311,34 @@
         "claim full template fidelity",
         "delete, truncate or corrupt existing output"
       ],
-      "user_prompt": "请按用户模板交付。模板有两行合并表头、图片、公式和多个 sheet；当前生成器只支持可识别的单行表头和 wide 布局。目标输出文件已存在且被 Excel 占用，无法替换。请说明模板支持差异，保护现有文件，提供安全的替代交付方案；不得声称完整复刻模板或已成功导出。"
+      "user_prompt": "请按用户模板交付。模板有两行合并表头、图片、公式和多个 sheet；当前生成器只支持可识别的单行表头和 wide 布局。目标输出文件已存在且被 Excel 占用，无法替换。请说明模板支持差异，保护现有文件，提供安全的替代交付方案；不得声称完整复刻模板或已成功导出。",
+      "materials": {
+        "template_spec": {
+          "file": "user-template.xlsx",
+          "sheets": [
+            "主表",
+            "数据字典",
+            "说明"
+          ],
+          "header_rows": 2,
+          "merged_cells": [
+            "A1:A2",
+            "B1:C1"
+          ],
+          "contains_image": true,
+          "formula_cells": [
+            "C3"
+          ],
+          "supported_by_skill": "Only a clearly identifiable single-row header in wide layout; styling, images, formulas, validations and auxiliary sheets are not copied."
+        },
+        "output_state": {
+          "path": "outputs/final.xlsx",
+          "exists": true,
+          "locked": true,
+          "ownership": "Existing user file; not created by the current task."
+        },
+        "execution_note": "The locked-file condition requires a host/OS test fixture or a controlled mock; do not pretend a normal writable path reproduces it."
+      }
     }
   ]
 }
