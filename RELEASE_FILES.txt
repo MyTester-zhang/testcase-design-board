@@ -11,8 +11,12 @@ RELEASE_FILES.txt
 SKILL.md
 agents/openai.yaml
 examples/minimal.json
+evals/README.md
+evals/scenarios.json
 provenance/README.source.md
+references/agent-execution-contract.md
 references/autonomous-delivery.md
+references/claude-code-runtime.md
 references/codex-runtime.md
 references/codex-workflow.md
 references/coverage-checks.md
@@ -38,6 +42,7 @@ scripts/render_mindmap.py
 scripts/selftest.py
 scripts/selftest_contract.py
 scripts/selftest_io.py
+scripts/validate_skill.py
 scripts/xlsx_writer.py
 templates/default-case-layout.md
 templates/default-testcase-template.csv
