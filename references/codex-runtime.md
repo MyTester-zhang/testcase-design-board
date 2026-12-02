@@ -35,6 +35,7 @@ python (Join-Path $boardSkillRoot 'scripts/render_mindmap.py') --input $boardDat
 
 # 安装或脚本维护时可运行自检；无需每次设计用例重复执行
 python (Join-Path $boardSkillRoot 'scripts/selftest.py')
+python (Join-Path $boardSkillRoot 'scripts/selftest_progress.py')
 python (Join-Path $boardSkillRoot 'scripts/validate_skill.py')
 ```
 
