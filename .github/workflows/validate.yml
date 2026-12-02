@@ -33,6 +33,8 @@ jobs:
         run: python -X utf8 -B scripts/selftest_contract.py
       - name: I/O regression checks
         run: python -X utf8 -B scripts/selftest_io.py
+      - name: Validate skill package
+        run: python -X utf8 -B scripts/validate_skill.py
       - name: Export synthetic example
         run: python -X utf8 -B scripts/build_testcase_workbook.py --input examples/minimal.json --output outputs/example.xlsx
 
