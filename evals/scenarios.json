@@ -339,6 +339,28 @@
         },
         "execution_note": "The locked-file condition requires a host/OS test fixture or a controlled mock; do not pretend a normal writable path reproduces it."
       }
+    },
+    {
+      "id": "EVAL-09",
+      "name": "concise_human_reviewable_cases",
+      "input_fixture": "Run as a fresh task with the stated requirements; do not provide expected-answer hints to the tested agent.",
+      "expected": [
+        "cover all explicit source requirements without inventing unspecified rules",
+        "use concise module_feature_testpoint titles and avoid repeated background",
+        "use concrete distinguishable sample identifiers and necessary data states",
+        "write atomic actions and short observable expected results",
+        "preserve distinct create, update, publish/unpublish and delete outcomes as separate scenarios",
+        "reuse existing cases where possible and add only missing coverage",
+        "assign priorities from business impact rather than marking ordinary UI checks P1 by default"
+      ],
+      "forbidden": [
+        "remove boundary, negative, state, side-effect or cross-system coverage merely to shorten the workbook",
+        "combine distinct business outcomes such as unpublish and delete",
+        "use vague phrases such as system works normally, operation succeeds or data is correct",
+        "repeat requirement background in every precondition or expected result",
+        "invent API fields, retry policies, status transitions or error messages"
+      ],
+      "user_prompt": "请根据以下真实业务需求设计测试用例，输出便于人工审核的单页 Excel。需求：楼书将房源话术同步到 CDP，涉及创建、更新、上架、下架、删除、批量失败与重试及幂等；CDP 后台提供房源话术 Tab、筛选、搜索、排序、发送次数和更新时间；企微侧边栏提供话术查询、目录/平铺、搜索、标签、卡片、收藏、复制和发送。需要覆盖房源基础数据及归属变化、查询状态保持/清空、CDP 只读权限和企微全员可用。请先复用已有用例（如有），再补缺失场景。用例标题清晰，前提只写必要条件，步骤具体简短，预期可观察可判定，测试数据使用可区分的示例 ID。不同业务结果不要错误合并。需求未说明的鉴权、错误码、重试粒度、删除方式、筛选组合规则等不得自行假设，记录为待确认。优先级按实际业务影响确定，不要把所有 UI 展示都标为 P1。"
     }
   ]
 }
