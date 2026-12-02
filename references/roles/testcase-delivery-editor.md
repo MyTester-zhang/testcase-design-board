@@ -1,4 +1,4 @@
-> Codex 职责参考：默认由主代理在同一份 cases.json 上执行，角色不是必须创建的子代理。仅按 references/codex-workflow.md 的分工条件委派；scripts/、templates/、references/ 路径相对 skill 根目录。
+> 跨宿主职责参考：默认由当前宿主的主代理在同一份 cases.json 上执行，角色不是必须创建的子代理。仅按 references/codex-workflow.md 的分工条件委派；scripts/、templates/、references/ 路径相对 skill 根目录。
 
 # 测试用例 Excel 交付
 
