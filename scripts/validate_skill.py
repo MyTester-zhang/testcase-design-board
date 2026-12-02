@@ -128,6 +128,10 @@ def main() -> int:
                         errors.append(f"eval_contract: scenario {index} needs expected assertions")
                     if not isinstance(scenario.get("forbidden"), list) or not scenario["forbidden"]:
                         errors.append(f"eval_contract: scenario {index} needs forbidden behaviors")
+                    if scenario.get("id") in {"EVAL-06", "EVAL-07", "EVAL-08"} and not isinstance(
+                        scenario.get("materials"), dict
+                    ):
+                        errors.append(f"eval_contract: {scenario.get('id')} needs reproducible materials")
 
     # Compile sources without writing __pycache__ files.
     for py_path in (ROOT / "scripts").glob("*.py"):
