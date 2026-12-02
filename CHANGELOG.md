@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-02 — source-version 3.6.0 / codex-adaptation 15 → 16
+
+1. 新增跨宿主 Agent 执行可靠性契约，定义 SOURCE_READY 至 DELIVERED 的状态门、检查点、恢复、UNKNOWN/CONFLICT、幂等更新、文件保护和有界修复；将契约接入主 SKILL 与工作流程。进度记录不替代 cases.json，恢复时必须验证实际产物。
+2. 新增 Claude Code 安装、发现、调用、权限边界及 Python 命令说明；Codex 与 Claude Code 共用同一份业务规则，宿主差异放在独立运行说明中。未声称完成所有 Claude Code 版本的端到端验证。
+3. 新增 8 个 Agent 行为评测场景和 9.5/10 发布门槛，覆盖多对象伪覆盖、来源冲突、UNKNOWN、局部修订、中断恢复和文件保护。明确模型行为评测需固定宿主/模型并由独立评审判分，不能由脚本自测代替。
+4. 新增无第三方依赖的 Skill 包校验器，检查 frontmatter、Markdown 本地引用、JSON 示例/评测结构、Python 语法和发布白名单完整性；接入 GitHub Actions。
+5. CI 矩阵扩展至 Windows / Linux / macOS 与 Python 3.10 / 3.13。业务输出仍保持九列、单个“测试用例”sheet；不新增测试执行或在线写入能力。
+
 ## 2026-12-01 — source-version 3.6.0 / codex-adaptation 14 → 15
 
 新设计先从原文对象枚举、视图及规则声明 coverage_scopes，再用 coverage_cells 逐格关联实际用例步骤。缺格、无效步骤、错误追溯及无依据处置阻断导出；待确认和不设计单列，历史无矩阵数据摘要标未核验。同步分析/编写/交付与按需 QA 说明，增加原文→范围、范围→动作/断言两遍内容自检。
