@@ -4,7 +4,7 @@ description: "为软件需求生成 TMP、功能及端到端测试用例及单�
 license: "使用许可见 LICENSE.txt。"
 metadata:
   source-version: "3.6.0"
-  codex-adaptation: "15"
+  codex-adaptation: "16"
 ---
 
 # 功能测试用例设计与交付
