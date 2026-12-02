@@ -8,7 +8,7 @@
 
 欢迎通过 Issue 讨论问题，或 Fork 后提交面向 `main` 的 PR，详见 [贡献指南](CONTRIBUTING.md)。外部贡献者不获得主仓库写权限，PR 由仓库所有者审核和合并；不启用自动合并。`CODEOWNERS` 用于标记审核责任人，实际合并权限由 GitHub 仓库访问权限和分支规则控制。
 
-保留的 [provenance/README.source.md](provenance/README.source.md) 是历史来源归档，不代表当前输出契约。其中标题为 v3.2，而归档命令包含 v3.6；`source-version: 3.6.0` 沿用安装记录，当前 Codex 适配以 `SKILL.md` 为准。
+保留的 [provenance/README.source.md](provenance/README.source.md) 是历史来源归档，不代表当前输出契约。其中标题为 v3.2，而归档命令包含 v3.6；`source-version: 3.6.0` 沿用安装记录，当前工作流以 `SKILL.md` 和 `references/` 中的宿主适配说明为准。
 
 ## Codex 与 Claude Code
 
@@ -64,6 +64,13 @@ python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest.py')
 python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest_contract.py')
 python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest_io.py')
 python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/validate_skill.py')
+```
+
+```sh
+python3 -X utf8 -B "$board_skill_root/scripts/selftest.py"
+python3 -X utf8 -B "$board_skill_root/scripts/selftest_contract.py"
+python3 -X utf8 -B "$board_skill_root/scripts/selftest_io.py"
+python3 -X utf8 -B "$board_skill_root/scripts/validate_skill.py"
 ```
 
 另用已安装的 skill-creator 执行 `python -X utf8 -B <skill-creator目录>/scripts/quick_validate.py <本skill目录>`。缺少 yaml 时，仅在独立开发虚拟环境中执行 `python -m pip install PyYAML==6.0.4`（本次验证版本）；这不是生成器运行前置条件。
