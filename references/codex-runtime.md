@@ -35,6 +35,7 @@ python (Join-Path $boardSkillRoot 'scripts/render_mindmap.py') --input $boardDat
 
 # 安装或脚本维护时可运行自检；无需每次设计用例重复执行
 python (Join-Path $boardSkillRoot 'scripts/selftest.py')
+python (Join-Path $boardSkillRoot 'scripts/validate_skill.py')
 ```
 
 命令逐条检查退出码；校验失败则按 stderr 的 errors 修正后再生成。只有定位文字问题时单独跑 proofread.py，无需例行重复扫描。实际调用时替换示例值，不运行未填好的示例。任务 JSON、临时文件和日志放 `work/`，用户文件放 `outputs/`；不以 skill 安装目录为工作目录，不向该目录输出用例。
