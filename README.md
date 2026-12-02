@@ -63,6 +63,7 @@ python3 -X utf8 -B "$board_skill_root/scripts/build_testcase_workbook.py" --inpu
 python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest.py')
 python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest_contract.py')
 python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest_io.py')
+python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/selftest_progress.py')
 python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/validate_skill.py')
 ```
 
@@ -70,6 +71,7 @@ python -X utf8 -B (Join-Path $boardSkillRoot 'scripts/validate_skill.py')
 python3 -X utf8 -B "$board_skill_root/scripts/selftest.py"
 python3 -X utf8 -B "$board_skill_root/scripts/selftest_contract.py"
 python3 -X utf8 -B "$board_skill_root/scripts/selftest_io.py"
+python3 -X utf8 -B "$board_skill_root/scripts/selftest_progress.py"
 python3 -X utf8 -B "$board_skill_root/scripts/validate_skill.py"
 ```
 
