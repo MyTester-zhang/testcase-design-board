@@ -52,10 +52,15 @@ def validate_progress(data: Any, root: str | Path) -> list[str]:
                 for field in ("reason", "scope"):
                     if not isinstance(item.get(field), str) or not item[field].strip():
                         errors.append(f"blocked_items[{index}].{field} must be non-empty")
-        if resume_status in STAGE_INDEX and checkpoint in STAGE_INDEX:
+        if (
+            isinstance(resume_status, str)
+            and resume_status in STAGE_INDEX
+            and isinstance(checkpoint, str)
+            and checkpoint in STAGE_INDEX
+        ):
             if STAGE_INDEX[checkpoint] > STAGE_INDEX[resume_status]:
                 errors.append("last_valid_checkpoint cannot be later than resume_status")
-    elif status in STAGE_INDEX and checkpoint in STAGE_INDEX:
+    elif isinstance(status, str) and status in STAGE_INDEX and isinstance(checkpoint, str) and checkpoint in STAGE_INDEX:
         distance = STAGE_INDEX[status] - STAGE_INDEX[checkpoint]
         if distance not in (0, 1):
             errors.append("status may be at most one stage ahead of last_valid_checkpoint")
