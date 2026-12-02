@@ -68,6 +68,7 @@ python3 -X utf8 -B "$skill_root/scripts/build_testcase_workbook.py" \
 python3 -X utf8 -B "$skill_root/scripts/selftest.py"
 python3 -X utf8 -B "$skill_root/scripts/selftest_contract.py"
 python3 -X utf8 -B "$skill_root/scripts/selftest_io.py"
+python3 -X utf8 -B "$skill_root/scripts/selftest_progress.py"
 python3 -X utf8 -B "$skill_root/scripts/validate_skill.py"
 ```
 
@@ -82,6 +83,7 @@ python -X utf8 -B (Join-Path $skillRoot 'scripts/build_testcase_workbook.py') `
 python -X utf8 -B (Join-Path $skillRoot 'scripts/selftest.py')
 python -X utf8 -B (Join-Path $skillRoot 'scripts/selftest_contract.py')
 python -X utf8 -B (Join-Path $skillRoot 'scripts/selftest_io.py')
+python -X utf8 -B (Join-Path $skillRoot 'scripts/selftest_progress.py')
 python -X utf8 -B (Join-Path $skillRoot 'scripts/validate_skill.py')
 ```
 
