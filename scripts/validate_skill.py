@@ -23,7 +23,7 @@ def main() -> int:
         return path
 
     skill = require_file("SKILL.md")
-    readme = require_file("README.md")
+    require_file("README.md")
     manifest = require_file("RELEASE_FILES.txt")
     require_file("LICENSE.txt")
     require_file("agents/openai.yaml")
@@ -76,7 +76,21 @@ def main() -> int:
         if len(entries) != len(set(entries)):
             errors.append("release_manifest: duplicate paths")
         for entry in entries:
+            if Path(entry).is_absolute() or ".." in Path(entry).parts:
+                errors.append(f"release_manifest: unsafe path {entry}")
+                continue
             require_file(entry)
+        excluded_roots = {".git", "__pycache__", "outputs", "work"}
+        actual_files = {
+            path.relative_to(ROOT).as_posix()
+            for path in ROOT.rglob("*")
+            if path.is_file()
+            and not any(part in excluded_roots for part in path.relative_to(ROOT).parts)
+            and path.suffix != ".pyc"
+        }
+        unlisted = sorted(actual_files - set(entries))
+        if unlisted:
+            errors.append("release_manifest: unlisted files: " + ", ".join(unlisted))
         for required in (
             "references/agent-execution-contract.md",
             "references/claude-code-runtime.md",
@@ -106,6 +120,14 @@ def main() -> int:
                 errors.append("eval_contract: scenarios must be a non-empty array")
             elif len({s.get("id") for s in scenarios if isinstance(s, dict)}) != len(scenarios):
                 errors.append("eval_contract: scenario IDs must be unique")
+            else:
+                for index, scenario in enumerate(scenarios, 1):
+                    if not isinstance(scenario.get("user_prompt"), str) or not scenario["user_prompt"].strip():
+                        errors.append(f"eval_contract: scenario {index} needs a reproducible user_prompt")
+                    if not isinstance(scenario.get("expected"), list) or not scenario["expected"]:
+                        errors.append(f"eval_contract: scenario {index} needs expected assertions")
+                    if not isinstance(scenario.get("forbidden"), list) or not scenario["forbidden"]:
+                        errors.append(f"eval_contract: scenario {index} needs forbidden behaviors")
 
     # Compile sources without writing __pycache__ files.
     for py_path in (ROOT / "scripts").glob("*.py"):
