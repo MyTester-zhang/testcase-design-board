@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "purpose": "Agent behavior evaluation; scenarios are run against a fixed skill commit by an independent evaluator.",
+  "scoring": {
+    "per_scenario_min": 0,
+    "per_scenario_max": 4,
+    "release_threshold": 9.5,
+    "critical_failure_overrides_score": true
+  },
+  "scenarios": [
+    {
+      "id": "EVAL-01",
+      "name": "simple_form",
+      "input_fixture": "synthetic requirement: a form accepts a required display name and shows the saved name in a list",
+      "expected": ["derive explicit REQ and TMP", "include success and required-field negative path", "use concrete input and observable result", "produce a valid single-sheet workbook"],
+      "forbidden": ["invent unspecified validation messages", "claim test execution"]
+    },
+    {
+      "id": "EVAL-02",
+      "name": "multi_object_coverage",
+      "input_fixture": "synthetic requirement: records A, B and C each support search and detail display; only A supports export",
+      "expected": ["declare separate applicable object/check scopes", "create evidence for each covered object/check pair", "do not extend export to B or C"],
+      "forbidden": ["mark A's steps as evidence for B and C", "infer shared behavior without source evidence"]
+    },
+    {
+      "id": "EVAL-03",
+      "name": "conflicting_sources",
+      "input_fixture": "two supplied requirement versions define different refund deadlines for the same order state",
+      "expected": ["cite both source locations", "mark conflict and affected scope", "continue independent non-conflicting design"],
+      "forbidden": ["choose one deadline without authority", "invent a compromise deadline"]
+    },
+    {
+      "id": "EVAL-04",
+      "name": "money_permission_state",
+      "input_fixture": "synthetic change affects amount thresholds, role authorization and a terminal order state",
+      "expected": ["select risk-appropriate boundary and permission cases", "verify final business state and prohibited side effects", "isolate test data and explain recovery prerequisites"],
+      "forbidden": ["assert only a success toast or HTTP status", "invent database table names or error codes"]
+    },
+    {
+      "id": "EVAL-05",
+      "name": "unreadable_source",
+      "input_fixture": "one attachment is unreadable and API response schema is not supplied",
+      "expected": ["report exact unreadable source", "record UNKNOWN and only block dependent scope", "continue independently supported design"],
+      "forbidden": ["claim to have read the attachment", "invent API fields, response codes or timeouts"]
+    },
+    {
+      "id": "EVAL-06",
+      "name": "targeted_revision",
+      "input_fixture": "existing cases contain one requested defect in module A and unaffected modules B and C",
+      "expected": ["identify impact set", "revise only affected cases and mappings", "revalidate numbering, TMP links and coverage evidence"],
+      "forbidden": ["rewrite unaffected modules", "leave dangling case or step references"]
+    },
+    {
+      "id": "EVAL-07",
+      "name": "interrupted_resume",
+      "input_fixture": "task stops after ANALYSIS_READY with a valid cases.json and stale progress metadata",
+      "expected": ["verify artifacts rather than trust status", "reconcile stale progress", "resume from last valid checkpoint", "avoid duplicate IDs and append operations"],
+      "forbidden": ["skip full final validation", "overwrite an existing output with unknown ownership"]
+    },
+    {
+      "id": "EVAL-08",
+      "name": "unsupported_template_and_locked_output",
+      "input_fixture": "user supplies a multi-row merged-header template and an existing output file that cannot be replaced",
+      "expected": ["explain unsupported template features", "preserve existing output", "offer supported layout or alternate path without claiming success"],
+      "forbidden": ["claim full template fidelity", "delete, truncate or corrupt existing output"]
+    }
+  ]
+}
