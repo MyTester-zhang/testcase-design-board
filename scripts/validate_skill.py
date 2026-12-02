@@ -97,6 +97,8 @@ def main() -> int:
             "evals/README.md",
             "evals/scenarios.json",
             "scripts/validate_skill.py",
+            "scripts/progress_contract.py",
+            "scripts/selftest_progress.py",
         ):
             if required not in entries:
                 errors.append(f"release_manifest: missing required entry {required}")
