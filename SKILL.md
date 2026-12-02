@@ -9,7 +9,7 @@ metadata:
 
 # 功能测试用例设计与交付
 
-基于需求文档设计可执行的测试用例，并按原模板生成 Excel。当前 Codex 主代理负责协调需求分析、用例设计和交付。默认流程为：需求分析 → TMP 测试要点 → 功能与端到端用例 → 去重归并与校对 → 按原模板交付本地 `.xlsx`。设计完成后直接交付，不进入产品、研发、QA 评审或评审后修订流程；用户明确要求评审、复评或按意见修订时，才启用对应分支。
+基于需求文档设计可执行的测试用例，并按原模板生成 Excel。当前宿主主代理负责协调需求分析、用例设计和交付。默认流程为：需求分析 → TMP 测试要点 → 功能与端到端用例 → 去重归并与校对 → 按原模板交付本地 `.xlsx`。设计完成后直接交付，不进入产品、研发、QA 评审或评审后修订流程；用户明确要求评审、复评或按意见修订时，才启用对应分支。
 
 Excel 和在线表格行数据仅输出一个 `测试用例` sheet。需求、TMP、疑点、追溯、差集及真实评审/修订记录留在任务 `work/` 数据中参与设计和校验，不追加辅助 sheet；重要未决事项在最终回复中简要说明。
 
@@ -46,10 +46,11 @@ Excel 和在线表格行数据仅输出一个 `测试用例` sheet。需求、TM
 
 ## 按需读取
 
-- 完整新设计：先读 [设计规范](references/design-standard.md) 与 [Codex 工作流程](references/codex-workflow.md)，每个阶段再读对应角色。
+- 完整新设计：先读 [设计规范](references/design-standard.md)、[工作流程](references/codex-workflow.md) 与 [Agent 执行可靠性契约](references/agent-execution-contract.md)，每个阶段再读对应角色。
+- 新设计、修订、压量和长任务恢复：按 [Agent 执行可靠性契约](references/agent-execution-contract.md) 维护检查点、UNKNOWN/CONFLICT、幂等更新和最终交付门；不得只凭进度标记跳过实际文件校验。
 - 新设计、补漏及覆盖分析：读 [原文范围与覆盖核对](references/coverage-checks.md)。先声明原文的对象与检查项，再逐格关联实际用例步骤，避免仅某类对象有用例却因 TMP 关联完整而误判无遗漏。
 - 字段、TMP、数量、追溯或覆盖问题：读 [字段规范](references/field-spec.md)。TMP 为关联验证目标，一个 TMP 可按独立数据、边界或入口派生多条用例；单条正向用例只覆盖一个可独立执行的正向测试点，不将 TMP 数量等同于用例数量。
-- 组装 JSON、导出或核对布局：读 [数据与输出契约](references/output-formats.md) 和 [Codex 执行方式](references/codex-runtime.md)。这些文档的 JSON 片段用于说明字段，并不都是可直接交付的完整数据；实际数据仍须校对与核验。
+- 组装 JSON、导出或核对布局：读 [数据与输出契约](references/output-formats.md)，并按当前宿主读取 [Codex 执行方式](references/codex-runtime.md) 或 [Claude Code 运行方式](references/claude-code-runtime.md)。这些文档的 JSON 片段用于说明字段，并不都是可直接交付的完整数据；实际数据仍须校对与核验。
 - 复评、局部修订、只做 TMP、压量：从 [工作流程路由](references/codex-workflow.md) 选择所需阶段，不加载无关角色。
 - 涉及资金/权限/状态、接口变更、时间边界或可消耗数据：按需读 [按风险深化设计](references/design-depth.md) 的相关小节；核实规则来源、测试数据、最终业务结果及恢复条件，选择可用的验证层级。此指南在现有分析/编写阶段使用，不增加固定阶段。
 
@@ -64,7 +65,7 @@ Excel 和在线表格行数据仅输出一个 `测试用例` sheet。需求、TM
 - 读取实际输入后生成 `cases.json`：新设计设置 `meta.source_order_contract: 1`，使用 `schema_version: 1`，显式提供 requirements/tmps/cases/open_questions 四个数组；REQ 保留来源章节、章节顺序、条目顺序和一级模块，用例用 `_order_requirement_id` 指向其主要来源需求。功能用例锚点应属于本模块，并由 TMP→REQ 实际承接。详见 [模块与来源排序契约](references/output-formats.md#模块与来源排序契约)。
 - 新设计同时设置 `meta.coverage_contract: 1`，先在 REQ 声明 `coverage_scopes`，再维护内部 `coverage_cells` 的逐格步骤证据、待确认或不设计依据。导出前按原文→范围、范围→实际动作与断言两遍自检；共有规则不能自动用单一对象代表所有对象。机器仅校验已声明范围和引用，不证明原文提取或业务语义完整。
 - 输入整理、角色产出和日志放任务工作区 `work/`；用户交付物放任务工作区 `outputs/`，或用户明确指定的位置。不要向已安装 skill 目录写入任务数据。
-- 使用 [执行方式](references/codex-runtime.md) 中的 Python 命令，以实际 skill 目录的绝对脚本路径执行。按当前操作系统选择可用的 Python 命令与换行方式。
+- 使用当前宿主对应的 [Codex 执行方式](references/codex-runtime.md) 或 [Claude Code 运行方式](references/claude-code-runtime.md)，以实际 skill 目录的绝对脚本路径执行。按当前操作系统选择可用的 Python 命令与换行方式。
 - 生成器会统一执行结构、追溯与文字校验，无需例行额外跑一次相同校对；需要定位文字问题时单独运行校对命令。正式交付禁止 `--skip-proofread`。按自动交付原则在有限回合内修复有依据的问题，核对语义、实际场景承接、预期依据和引用准确性；词典与规则检查不证明零错误。关键字段缺失、重复编号、悬空/矛盾关联及非法组合映射属于 `errors`，非零退出且不写文件；`warnings` 为需判断的质量提示，逐项核对；`advisories` 是数量参考提示，不要求清零，不作交付门槛。校对结果注明检测范围与未覆盖限制。
 - 技术测试数据按 [字面量与组合契约](references/output-formats.md#字面量与原文) 保留原样；组合覆盖仅按条件域、排除依据与实际用例映射核算，证据不足显示“未核算”。
 - 核对模板表头、对应布局的行结构、默认状态及工作簿确实只有 `测试用例` sheet；有效 TMP 双向关联与需求追溯在内部 JSON 中核对。覆盖率仅表示已设计用例与需求/TMP 的关联，不代表测试执行或通过；待确认项保留在分母并单列数量。只有实际执行用户要求的按意见修订时，才核对相应意见与修订的对应关系。最终回复给出真实文件链接、功能/端到端用例数量、关键未决事项及实际校验结论，不重复整张表；评审方式与处置情况仅在用户要求的评审或修订任务中说明。
