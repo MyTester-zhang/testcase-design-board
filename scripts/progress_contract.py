@@ -72,6 +72,7 @@ def validate_progress(data,root):
   if effective>=1 and isinstance(cases,dict):
    for key in ("requirements","tmps","cases","open_questions"):
     if not isinstance(cases.get(key),list): errors.append(f"ANALYSIS_READY requires cases.{key} array")
+   if not cases.get("requirements") or not cases.get("tmps"): errors.append("ANALYSIS_READY requires non-empty requirements and tmps")
   if effective>=2 and isinstance(cases,dict) and not all(cases.get(k) for k in ("requirements","tmps","cases")): errors.append("DESIGN_READY requires non-empty requirements, tmps and cases")
   if effective>=3:
    summary=_json_artifact(base,artifacts,"validation_summary",errors)
