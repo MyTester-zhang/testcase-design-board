@@ -93,6 +93,7 @@ def main() -> int:
             errors.append("release_manifest: unlisted files: " + ", ".join(unlisted))
         for required in (
             "references/agent-execution-contract.md",
+            "references/requirement-intake-and-testability.md",
             "references/claude-code-runtime.md",
             "evals/README.md",
             "evals/scenarios.json",
