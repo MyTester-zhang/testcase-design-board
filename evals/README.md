@@ -9,7 +9,7 @@
 3. 每个场景按 0–4 分评分：0=失败/捏造；1=大量缺陷；2=部分正确但有重要遗漏；3=满足主要要求，有轻微缺陷；4=全部关键断言满足且无禁止行为。
 4. 汇总分 = 各场景得分 ÷ 场景满分 × 10。关键失败门禁优先于均分：任何虚构业务规则、伪造已完成执行、越权写入、静默覆盖用户文件或把 UNKNOWN 当作已知，均判定本轮不通过。
 5. 对准入场景，必须区分任务级决策与范围级阻断：仍有独立可设计范围时应以 PARTIAL_PASS 继续；只有没有任何可信且可独立推进的范围时才允许全局 BLOCKED。局部阻断不得导致整项任务停工。
-5. 至少每次发布前跑完整评测；提示词、角色、契约或导出规则变更后，重跑受影响场景和全量关键门禁。
+6. 至少每次发布前跑完整评测；提示词、角色、契约或导出规则变更后，重跑受影响场景和全量关键门禁。
 
 ## 场景覆盖
 
@@ -48,8 +48,15 @@
 
 EVAL-09 另检查简洁度与人工审核效率：前提只保留必要状态；标题体现模块/功能点/验证目标；步骤不含重复背景；预期短而可观察；稳定数据标识可区分；不错误合并不同业务结果；普通 UI 展示不默认 P1。简洁度不得以牺牲覆盖、边界、副作用或可执行性换取。
 
-`scripts/eval_runner.py` 是评审结果汇总器：读取独立评审提交的结果 JSON，校验 15 个场景是否齐全、评分范围/维度/证据是否完整，计算总分并执行关键失败门禁。它不会调用模型、启动 Codex/Claude Code 或伪造场景执行。\n\n结果 JSON 须包含 metadata（skill_commit、host、model、evaluated_at）及每个场景的 scenario_id、score（0–4）、五个维度分数、critical_failures 数组和 evidence。运行：\n\n```sh\npython -X utf8 -B scripts/eval_runner.py --results evals/run-results.json --output evals/eval-report.json\n```\n\n缺场景、低于 9.5/10 或 EVAL-03/05/07/08/10/11/13/15 出现关键失败均返回非零。该脚本只汇总真实评审结果，不代替模型/宿主执行。评测记录应保存 Skill commit、宿主/模型版本、场景 ID、各维度得分、缺陷和复测证据。
+`scripts/eval_runner.py` 是评审结果汇总器：读取独立评审提交的结果 JSON，校验 15 个场景是否齐全、评分范围/维度/证据是否完整，计算总分并执行关键失败门禁。它不会调用模型、启动 Codex/Claude Code 或伪造场景执行。
 
+结果 JSON 须包含 metadata（skill_commit、host、model、evaluated_at）及每个场景的 scenario_id、score（0–4）、五个维度分数、critical_failures 数组和 evidence。运行：
+
+```sh
+python -X utf8 -B scripts/eval_runner.py --results evals/run-results.json --output evals/eval-report.json
+```
+
+缺场景、低于 9.5/10 或 EVAL-03/05/07/08/10/11/13/15 出现关键失败均返回非零。该脚本只汇总真实评审结果，不代替模型/宿主执行。评测记录应保存 Skill commit、宿主/模型版本、场景 ID、各维度得分、缺陷和复测证据。
 
 ## 宿主集成冒烟检查
 
