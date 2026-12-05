@@ -159,6 +159,29 @@ Windows 可将命令中的 `python` 保留为 `python -X utf8 -B`；macOS/Linux 
 
 GitHub Actions 的检查结果以对应分支或 PR 的实际运行记录为准，不以 README 中的命令说明代替执行结果。
 
+### 历史用例迁移与任务契约校验
+
+旧版用例 JSON 可使用迁移工具生成新 schema 草稿和迁移报告。迁移仅处理能够明确识别的字段，不推断或补造需求、TMP、业务规则；原始数据会保留在草稿中，输入文件不会被覆盖。
+
+```sh
+# 输出草稿和迁移报告必须使用尚不存在的新路径
+python -X utf8 -B <skill-root>/scripts/migrate_legacy_json.py \
+  --input work/legacy-cases.json \
+  --output work/cases.migrated.json
+
+# 校验准入报告及其与用例基线的关联
+python -X utf8 -B <skill-root>/scripts/intake_contract.py \
+  --input work/intake_report.json \
+  --cases work/cases.json
+
+# 校验进度状态、阶段门禁及引用产物
+python -X utf8 -B <skill-root>/scripts/progress_contract.py \
+  --input work/progress.json \
+  --root .
+```
+
+迁移后的草稿仍须按当前设计/导出契约修复缺项并通过校验，迁移工具本身不会生成 Excel。**该迁移工具只处理旧版用例 JSON，不会自动迁移旧版 `progress.json` 或 `intake_report.json`**；历史进度文件应依据当前契约核对并人工重建，不能通过伪造完成门禁来绕过检查。契约校验通过仅表示相应结构和关联规则通过，不替代来源核验及需求语义评审。
+
 ### Agent 行为评测
 
 仓库提供 [Agent 行为评测协议](evals/README.md) 和 [15 个对抗场景](evals/scenarios.json)，覆盖来源冲突、关键规则缺失、需求感知、业务可测试性、局部修订、中断恢复、文件保护和需求变更等行为。
