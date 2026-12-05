@@ -17,7 +17,7 @@
 | `EXPORTED` | 输出文件已生成并重新打开核验，布局/表头/sheet/状态符合契约 | 交付文件路径、文件核验摘要 |
 | `DELIVERED` | 用户可访问的交付位置已确认，限制和未决项已说明 | 交付摘要 |
 
-`completed_gates` 对新设计至少区分 `source_read`、`intake_pass`（或 `intake_partial_pass`）、`requirement_perception`、`business_testability`、`requirements_and_tmp`、`case_design`、`coverage_traceability`、`structural_validation`、`semantic_review`、`export_verified` 和 `delivery_confirmed`；仅记录实际完成的门禁，不能用一个总的 `source_read` 代替准入与可测试性检查。`progress_contract.py` 按状态强制检查对应门禁和产物：SOURCE_READY 必须有可校验的 intake_report；ANALYSIS_READY 必须有合法 cases 四数组及真实关联；DESIGN_READY 必须有非空需求/TMP/用例；VALIDATED 必须有 `validation_summary.ok=true`；EXPORTED 必须有可读取的输出文件；DELIVERED 必须有 `delivery_summary.confirmed=true`。
+`completed_gates` 对新设计至少区分 `source_read`、按准入结论选择且仅选择其一的 `intake_pass`、`intake_partial_pass` 或 `intake_blocked`、`requirement_perception`、`business_testability`、`requirements_and_tmp`、`case_design`、`coverage_traceability`、`structural_validation`、`semantic_review`、`export_verified` 和 `delivery_confirmed`；`intake_blocked` 仅用于全局任务暂停；准入决策为 `BLOCKED` 时，进度状态必须为任务级 `BLOCKED`，不得进入 `ANALYSIS_READY`。仅记录实际完成的门禁，不能用一个总的 `source_read` 代替准入与可测试性检查。`progress_contract.py` 按状态强制检查对应门禁和产物：SOURCE_READY 必须有可校验的 intake_report；ANALYSIS_READY 必须有合法 cases 四数组及真实关联；DESIGN_READY 必须有非空需求/TMP/用例；VALIDATED 必须有 `validation_summary.ok=true`；EXPORTED 必须有可读取的输出文件；DELIVERED 必须有 `delivery_summary.confirmed=true`。
 
 `BLOCKED` 需要区分**范围级阻断**与**任务级暂停**，不得混用：
 
