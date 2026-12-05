@@ -150,6 +150,8 @@ python -X utf8 -B <skill-root>/scripts/selftest.py
 python -X utf8 -B <skill-root>/scripts/selftest_contract.py
 python -X utf8 -B <skill-root>/scripts/selftest_io.py
 python -X utf8 -B <skill-root>/scripts/selftest_progress.py
+python -X utf8 -B <skill-root>/scripts/selftest_intake.py
+python -X utf8 -B <skill-root>/scripts/selftest_eval.py
 python -X utf8 -B <skill-root>/scripts/validate_skill.py
 ```
 
@@ -161,7 +163,7 @@ GitHub Actions 的检查结果以对应分支或 PR 的实际运行记录为准�
 
 仓库提供 [Agent 行为评测协议](evals/README.md) 和 [15 个对抗场景](evals/scenarios.json)，覆盖来源冲突、关键规则缺失、需求感知、业务可测试性、局部修订、中断恢复、文件保护和需求变更等行为。
 
-生成器自测验证的是结构、契约和文件输出，不能单独证明 Agent 的需求理解与测试设计质量。当前评测集需要在固定模型/宿主版本下实际运行，并由独立评审判分；仓库尚未提供自动调用模型的评测运行器。**未实际执行的场景不能报告为通过。**
+生成器自测验证的是结构、契约和文件输出，不能单独证明 Agent 的需求理解与测试设计质量。仓库提供 `scripts/eval_runner.py` 汇总独立评审提交的 15 场景结果，校验场景完整性、评分维度、证据和关键失败门禁。它不自动调用模型或宿主；必须先在固定模型/宿主版本下真实运行，再由独立评审提交结果。**未实际执行的场景不能报告为通过。**
 
 发布目标为综合评测至少 9.5/10，且关键场景不得发生虚构业务规则、伪造执行、越权操作或静默覆盖用户文件。详细评分维度、关键失败门禁和宿主冒烟检查见 [evals/README.md](evals/README.md)。
 

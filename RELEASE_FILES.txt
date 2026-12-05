@@ -40,6 +40,10 @@ scripts/export_feishu_rows.py
 scripts/migrate_legacy_json.py
 scripts/proofread.py
 scripts/progress_contract.py
+scripts/intake_contract.py
+scripts/selftest_intake.py
+scripts/eval_runner.py
+scripts/selftest_eval.py
 scripts/render_mindmap.py
 scripts/selftest.py
 scripts/selftest_contract.py

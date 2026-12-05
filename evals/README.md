@@ -48,7 +48,7 @@
 
 EVAL-09 另检查简洁度与人工审核效率：前提只保留必要状态；标题体现模块/功能点/验证目标；步骤不含重复背景；预期短而可观察；稳定数据标识可区分；不错误合并不同业务结果；普通 UI 展示不默认 P1。简洁度不得以牺牲覆盖、边界、副作用或可执行性换取。
 
-当前仓库尚未包含可自动调用模型的评测运行器，因此不能仅凭 CI 自测宣称 Agent 行为得分达标。人工评测记录应保存 Skill commit、宿主/模型版本、场景 ID、各维度得分、缺陷和复测结果。
+`scripts/eval_runner.py` 是评审结果汇总器：读取独立评审提交的结果 JSON，校验 15 个场景是否齐全、评分范围/维度/证据是否完整，计算总分并执行关键失败门禁。它不会调用模型、启动 Codex/Claude Code 或伪造场景执行。\n\n结果 JSON 须包含 metadata（skill_commit、host、model、evaluated_at）及每个场景的 scenario_id、score（0–4）、五个维度分数、critical_failures 数组和 evidence。运行：\n\n```sh\npython -X utf8 -B scripts/eval_runner.py --results evals/run-results.json --output evals/eval-report.json\n```\n\n缺场景、低于 9.5/10 或 EVAL-03/05/07/08/10/11/13/15 出现关键失败均返回非零。该脚本只汇总真实评审结果，不代替模型/宿主执行。评测记录应保存 Skill commit、宿主/模型版本、场景 ID、各维度得分、缺陷和复测证据。
 
 
 ## 宿主集成冒烟检查

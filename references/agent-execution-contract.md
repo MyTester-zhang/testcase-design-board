@@ -17,7 +17,7 @@
 | `EXPORTED` | 输出文件已生成并重新打开核验，布局/表头/sheet/状态符合契约 | 交付文件路径、文件核验摘要 |
 | `DELIVERED` | 用户可访问的交付位置已确认，限制和未决项已说明 | 交付摘要 |
 
-`completed_gates` 对新设计至少区分 `source_read`、`intake_pass`（或 `intake_partial_pass`）、`requirement_perception`、`business_testability` 和 `requirements_and_tmp`；仅记录实际完成的门禁，不能用一个总的 `source_read` 代替准入与可测试性检查。
+`completed_gates` 对新设计至少区分 `source_read`、`intake_pass`（或 `intake_partial_pass`）、`requirement_perception`、`business_testability`、`requirements_and_tmp`、`case_design`、`coverage_traceability`、`structural_validation`、`semantic_review`、`export_verified` 和 `delivery_confirmed`；仅记录实际完成的门禁，不能用一个总的 `source_read` 代替准入与可测试性检查。`progress_contract.py` 按状态强制检查对应门禁和产物：SOURCE_READY 必须有可校验的 intake_report；ANALYSIS_READY 必须有合法 cases 四数组及真实关联；DESIGN_READY 必须有非空需求/TMP/用例；VALIDATED 必须有 `validation_summary.ok=true`；EXPORTED 必须有可读取的输出文件；DELIVERED 必须有 `delivery_summary.confirmed=true`。
 
 `BLOCKED` 需要区分**范围级阻断**与**任务级暂停**，不得混用：
 
@@ -32,7 +32,7 @@
 - 每个阶段只在产物通过该阶段的最小结构检查后更新进度；先写临时文件，再原子替换正式文件。不要用一条未完成的进度记录覆盖最后一个有效检查点。
 - 新会话恢复时，先读 `progress.json`、`cases.json` 和其引用的来源清单；重新验证文件存在、JSON 可解析、契约版本和关键关联。不得仅凭进度标记跳过校验。
 - 若进度记录缺失或与实际文件矛盾，以可验证的实际文件为准，重建进度；无法确认来源或数据版本时标记 `BLOCKED`，不得猜测。
-- 恢复前使用 `python -X utf8 -B <skill-root>/scripts/progress_contract.py --input work/progress.json --root .` 校验状态跨度、阻断信息和所有产物路径；非零退出时不得续跑。该脚本只校验，不修改进度文件，也不证明文件语义正确。
+- 恢复前使用 `python -X utf8 -B <skill-root>/scripts/progress_contract.py --input work/progress.json --root .` 校验状态跨度、阻断信息和所有产物路径；非零退出时不得续跑。该脚本只校验，不修改进度文件；除结构外还调用 `intake_contract.py` 检查准入决策、测试性、阻断范围与 REQ/TMP/用例引用。它仍不能替代来源语义评审。
 - 只从最后一个有效检查点继续。先计算受影响范围，再重做依赖该范围的步骤；不得无故重跑并覆盖未受影响的用户数据。
 - 进度记录只存相对路径、状态、时间、校验摘要和阻断说明；不复制完整需求正文、凭据、令牌或个人敏感信息。
 

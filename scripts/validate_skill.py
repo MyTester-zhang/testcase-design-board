@@ -100,6 +100,10 @@ def main() -> int:
             "scripts/validate_skill.py",
             "scripts/progress_contract.py",
             "scripts/selftest_progress.py",
+            "scripts/intake_contract.py",
+            "scripts/selftest_intake.py",
+            "scripts/eval_runner.py",
+            "scripts/selftest_eval.py",
         ):
             if required not in entries:
                 errors.append(f"release_manifest: missing required entry {required}")

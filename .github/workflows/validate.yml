@@ -6,7 +6,10 @@ concurrency:
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - 'improve/**'
+      - 'feature/**'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -39,6 +42,10 @@ jobs:
         run: python -X utf8 -B scripts/selftest_io.py
       - name: Progress contract regression checks
         run: python -X utf8 -B scripts/selftest_progress.py
+      - name: Intake contract regression checks
+        run: python -X utf8 -B scripts/selftest_intake.py
+      - name: Agent evaluation gate regression checks
+        run: python -X utf8 -B scripts/selftest_eval.py
       - name: Validate skill package
         run: python -X utf8 -B scripts/validate_skill.py
       - name: Export synthetic example

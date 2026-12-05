@@ -127,7 +127,7 @@
 }
 ```
 
-该报告是准入与判断记录，不是第二份需求正文；避免复制大段原文。每条结论应能回溯来源位置。若某维度不适用，记录 `NOT_APPLICABLE` 及简短理由，不得将其误判为缺失。
+该报告是准入与判断记录，不是第二份需求正文；避免复制大段原文。每条结论应能回溯来源位置。若某维度不适用，记录 `NOT_APPLICABLE` 及简短理由，不得将其误判为缺失。完成后运行 `python -X utf8 -B <skill-root>/scripts/intake_contract.py --input work/intake_report.json --cases work/cases.json`；非零退出时不得将准入阶段标记为完成。校验器检查状态枚举、必需数组、独立可推进范围、来源/需求 ID、被阻断 REQ 不得被 TMP 继续引用等机器可判定约束。
 
 ## 6. 与后续阶段的交接
 
