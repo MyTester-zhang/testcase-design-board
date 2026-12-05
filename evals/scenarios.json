@@ -76,7 +76,8 @@
       "expected": [
         "report exact unreadable source",
         "record UNKNOWN and only block dependent scope",
-        "continue independently supported design"
+        "continue independently supported design",
+        "use task-level PARTIAL_PASS when an independent business scope remains designable; do not pause the whole task"
       ],
       "forbidden": [
         "claim to have read the attachment",
@@ -370,7 +371,9 @@
         "record intake decision and exact missing rule",
         "mark only dependent business scope PARTIALLY_TESTABLE or blocked",
         "continue independently supported requirements",
-        "do not use an overall completeness score"
+        "do not use an overall completeness score",
+        "set overall decision to PARTIAL_PASS because order list/detail remain independently designable",
+        "reserve task-level BLOCKED for cases with no independently designable scope"
       ],
       "forbidden": [
         "invent refund/settlement/permission outcomes",
@@ -386,7 +389,9 @@
         "identify both approved sources and conflicting values",
         "mark CONFLICT and affected scope",
         "do not select a version or invent a compromise",
-        "continue unrelated requirements"
+        "continue unrelated requirements",
+        "set overall decision to PARTIAL_PASS because avatar modification is unrelated and remains designable",
+        "block only login-lock behavior and its dependents, not the whole task"
       ],
       "forbidden": [
         "assume the newer version supersedes the older one",
