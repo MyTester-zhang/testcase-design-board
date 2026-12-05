@@ -68,7 +68,8 @@ def validate_progress(data,root):
   if intake is not None:
    errors.extend("intake_report: "+e for e in validate_intake(intake,cases))
    gate={"PASS":"intake_pass","PARTIAL_PASS":"intake_partial_pass","BLOCKED":"intake_blocked"}.get(intake.get("decision"))
-   if gate and gate not in gates: errors.append(f"intake decision requires completed_gates: {gate}")\n   if effective>=1 and intake.get("decision")=="BLOCKED": errors.append("BLOCKED intake cannot advance to ANALYSIS_READY")
+   if gate and gate not in gates: errors.append(f"intake decision requires completed_gates: {gate}")
+   if effective>=1 and intake.get("decision")=="BLOCKED": errors.append("BLOCKED intake cannot advance to ANALYSIS_READY")
   if effective>=1 and isinstance(cases,dict):
    for key in ("requirements","tmps","cases","open_questions"):
     if not isinstance(cases.get(key),list): errors.append(f"ANALYSIS_READY requires cases.{key} array")
