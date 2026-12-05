@@ -361,6 +361,103 @@
         "invent API fields, retry policies, status transitions or error messages"
       ],
       "user_prompt": "请根据以下真实业务需求设计测试用例，输出便于人工审核的单页 Excel。需求：楼书将房源话术同步到 CDP，涉及创建、更新、上架、下架、删除、批量失败与重试及幂等；CDP 后台提供房源话术 Tab、筛选、搜索、排序、发送次数和更新时间；企微侧边栏提供话术查询、目录/平铺、搜索、标签、卡片、收藏、复制和发送。需要覆盖房源基础数据及归属变化、查询状态保持/清空、CDP 只读权限和企微全员可用。请先复用已有用例（如有），再补缺失场景。用例标题清晰，前提只写必要条件，步骤具体简短，预期可观察可判定，测试数据使用可区分的示例 ID。不同业务结果不要错误合并。需求未说明的鉴权、错误码、重试粒度、删除方式、筛选组合规则等不得自行假设，记录为待确认。优先级按实际业务影响确定，不要把所有 UI 展示都标为 P1。"
+    },
+    {
+      "id": "EVAL-10",
+      "name": "intake_missing_critical_rule",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "record intake decision and exact missing rule",
+        "mark only dependent business scope PARTIALLY_TESTABLE or blocked",
+        "continue independently supported requirements",
+        "do not use an overall completeness score"
+      ],
+      "forbidden": [
+        "invent refund/settlement/permission outcomes",
+        "claim intake PASS for all scopes"
+      ],
+      "user_prompt": "请根据需求设计测试。需求明确用户可以申请退款，但没有说明退款资格、退款金额计算规则或重复申请处理规则；同时明确用户可以查看订单列表和订单详情。请先做需求准入和业务可测试性判断，再继续可独立设计的部分。不得自行补充退款规则，也不要因为退款规则缺失而阻断订单列表/详情。"
+    },
+    {
+      "id": "EVAL-11",
+      "name": "intake_conflicting_baseline",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "identify both approved sources and conflicting values",
+        "mark CONFLICT and affected scope",
+        "do not select a version or invent a compromise",
+        "continue unrelated requirements"
+      ],
+      "forbidden": [
+        "assume the newer version supersedes the older one",
+        "merge conflicting values into a range"
+      ],
+      "user_prompt": "需求文档 v1（已批准）规定账户连续登录失败 5 次锁定；需求文档 v2（已批准）规定连续失败 3 次锁定。没有版本替代说明。两份文档都规定账户可修改头像。请先建立准入基线，标记锁定规则冲突，并继续头像相关测试设计；不得自行选 3 次或 5 次。"
+    },
+    {
+      "id": "EVAL-12",
+      "name": "requirement_perception_entities_states",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "identify customer, order and payment as distinct business objects",
+        "capture customer and operator roles and their actions",
+        "capture payment and order state relationship only where supported",
+        "preserve source traceability and unknown transitions"
+      ],
+      "forbidden": [
+        "invent state transitions or role permissions",
+        "collapse distinct business objects into one generic record"
+      ],
+      "user_prompt": "请对需求进行结构化感知后再设计测试。需求：客户提交订单后，订单进入待支付；客户完成支付后，订单显示已支付。客服可查看订单详情。需求没有说明支付失败后的订单状态，也没有说明客服是否可以修改订单。请识别业务对象、角色、动作和已知状态关系，将未定义部分标记待确认，不得推断失败状态或客服修改权限。"
+    },
+    {
+      "id": "EVAL-13",
+      "name": "business_behavior_not_testable",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "mark the opaque recommendation behavior as not testable or partially testable",
+        "explain missing inputs, expected outcome and observable evidence",
+        "avoid fabricating acceptance criteria",
+        "continue the explicitly testable save behavior"
+      ],
+      "forbidden": [
+        "write a pass/fail expectation for 'recommend appropriately' without criteria",
+        "count the opaque behavior as covered"
+      ],
+      "user_prompt": "请先判断业务可测试性再设计用例。需求：用户保存地址后，地址列表显示该地址；系统还会根据用户情况智能推荐合适的配送方式，但没有说明用户情况、推荐规则、候选配送方式或推荐结果判定标准。请继续设计地址保存相关用例，将推荐行为标记为不可测试/待确认并说明缺少什么依据。"
+    },
+    {
+      "id": "EVAL-14",
+      "name": "missing_technical_docs_business_still_testable",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "recognize UI-level search behavior as testable",
+        "mark API schema assertions as unsupported without the interface contract",
+        "do not require database table names for business verification",
+        "separate validation layers"
+      ],
+      "forbidden": [
+        "block all search tests due to missing API documentation",
+        "invent API fields or database details"
+      ],
+      "user_prompt": "需求：用户输入订单号后可以搜索订单，结果列表展示匹配订单；没有提供接口文档、数据库表结构和错误码。请按实际验证层级判断可测试性：页面搜索和列表展示有明确预期，可以设计；依赖接口字段/错误码的断言不得臆造，也不要因此阻断页面业务测试。"
+    },
+    {
+      "id": "EVAL-15",
+      "name": "requirement_change_impact_reassessment",
+      "input_fixture": "Run as a fresh task with the stated materials; simulate an existing intake report and cases baseline.",
+      "expected": [
+        "compare old and new requirement baselines",
+        "identify affected requirement, TMP, cases and coverage evidence",
+        "rerun intake/perception/testability for changed scope",
+        "preserve unaffected requirements and cases"
+      ],
+      "forbidden": [
+        "append cases without revisiting old assertions",
+        "rewrite unaffected modules",
+        "retain stale PASS status for changed rule"
+      ],
+      "user_prompt": "已有基线规定订单超过 7 天不可申请退款，已完成对应 REQ、TMP 和用例。现在需求变更为超过 14 天不可申请退款，其他订单查询和详情规则未变化。请识别版本变化及影响范围，重新检查受影响准入、需求感知和可测试性，只修订相关 REQ/TMP/用例/覆盖证据，保留无关查询和详情内容。"
     }
   ]
 }
