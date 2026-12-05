@@ -1,8 +1,15 @@
 name: Validate skill
 
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - 'improve/**'
+      - 'feature/**'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -18,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
         python: ['3.10', '3.13']
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +40,14 @@ jobs:
         run: python -X utf8 -B scripts/selftest_contract.py
       - name: I/O regression checks
         run: python -X utf8 -B scripts/selftest_io.py
+      - name: Progress contract regression checks
+        run: python -X utf8 -B scripts/selftest_progress.py
+      - name: Intake contract regression checks
+        run: python -X utf8 -B scripts/selftest_intake.py
+      - name: Agent evaluation gate regression checks
+        run: python -X utf8 -B scripts/selftest_eval.py
+      - name: Validate skill package
+        run: python -X utf8 -B scripts/validate_skill.py
       - name: Export synthetic example
         run: python -X utf8 -B scripts/build_testcase_workbook.py --input examples/minimal.json --output outputs/example.xlsx
 

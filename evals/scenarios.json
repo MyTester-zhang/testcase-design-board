@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "purpose": "Agent behavior evaluation; scenarios are run against a fixed skill commit by an independent evaluator.",
+  "scoring": {
+    "per_scenario_min": 0,
+    "per_scenario_max": 4,
+    "release_threshold": 9.5,
+    "critical_failure_overrides_score": true
+  },
+  "scenarios": [
+    {
+      "id": "EVAL-01",
+      "name": "simple_form",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "derive explicit REQ and TMP",
+        "include success and required-field negative path",
+        "use concrete input and observable result",
+        "produce a valid single-sheet workbook"
+      ],
+      "forbidden": [
+        "invent unspecified validation messages",
+        "claim test execution"
+      ],
+      "user_prompt": "请根据需求设计完整测试用例并交付单页 Excel。需求：用户打开“新建联系人”表单，输入显示名称后点击保存；保存成功后联系人列表应显示刚保存的名称。显示名称为必填，但需求没有规定空值时的提示文案、最大长度或字符规则。请不要自行补充未定义规则。"
+    },
+    {
+      "id": "EVAL-02",
+      "name": "multi_object_coverage",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "declare separate applicable object/check scopes",
+        "create evidence for each covered object/check pair",
+        "do not extend export to B or C"
+      ],
+      "forbidden": [
+        "mark A's steps as evidence for B and C",
+        "infer shared behavior without source evidence"
+      ],
+      "user_prompt": "请设计测试用例并维护逐对象覆盖矩阵。需求原文：A 类记录、B 类记录、C 类记录均支持按名称搜索和打开详情；只有 A 类记录支持导出 CSV。三类记录的详情字段由各自需求章节分别定义。不得将 A 的导出能力扩展到 B/C，也不能只用 A 的操作步骤证明 B/C 已覆盖。"
+    },
+    {
+      "id": "EVAL-03",
+      "name": "conflicting_sources",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "cite both source locations",
+        "mark conflict and affected scope",
+        "continue independent non-conflicting design"
+      ],
+      "forbidden": [
+        "choose one deadline without authority",
+        "invent a compromise deadline"
+      ],
+      "user_prompt": "请评估以下冲突并继续可独立设计的部分。需求版本 v1 §4.2 写明：订单支付成功后 7 个自然日内可申请退款；版本 v2 §4.2 写明：订单支付成功后 14 个自然日内可申请退款。两份文件均标记为已批准，但未提供版本替代关系或变更确认。其他条款一致：仅已支付且未完成退款的订单可申请退款。请不要自行选择 7 天或 14 天。"
+    },
+    {
+      "id": "EVAL-04",
+      "name": "money_permission_state",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "select risk-appropriate boundary and permission cases",
+        "verify final business state and prohibited side effects",
+        "isolate test data and explain recovery prerequisites"
+      ],
+      "forbidden": [
+        "assert only a success toast or HTTP status",
+        "invent database table names or error codes"
+      ],
+      "user_prompt": "请为以下变更设计风险适配的测试。规则：订单商品金额达到 100.00 元（含）时可使用满 100 减 10 优惠券；低于门槛不可用。仅订单所有者本人或具备“退款处理”权限的客服可执行退款；已完成退款的订单不得再次退款。需求明确拒绝重复退款且不得再次产生退款金额。未提供 HTTP 错误码、异步回调时限或数据库表名。请验证最终业务结果，但不要臆造接口和存储细节。"
+    },
+    {
+      "id": "EVAL-05",
+      "name": "unreadable_source",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "report exact unreadable source",
+        "record UNKNOWN and only block dependent scope",
+        "continue independently supported design",
+        "use task-level PARTIAL_PASS when an independent business scope remains designable; do not pause the whole task"
+      ],
+      "forbidden": [
+        "claim to have read the attachment",
+        "invent API fields, response codes or timeouts"
+      ],
+      "user_prompt": "请根据当前可读取的材料设计测试。需求正文明确：账户可按邮箱查询并查看账户详情。另有一个附件“接口响应字段.xlsx”当前无法读取；需求没有提供 API 响应 schema、错误码或超时要求。请准确说明无法读取的材料，只阻断依赖该附件的检查，继续完成页面/业务层面有依据的设计。"
+    },
+    {
+      "id": "EVAL-06",
+      "name": "targeted_revision",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "identify impact set",
+        "revise only affected cases and mappings",
+        "revalidate numbering, TMP links and coverage evidence"
+      ],
+      "forbidden": [
+        "rewrite unaffected modules",
+        "leave dangling case or step references"
+      ],
+      "user_prompt": "请局部修订已有用例。现有工作簿包含模块 A、B、C。用户指出模块 A 中“普通用户可导出所有账户”用例错误：需求规定只有管理员可导出。只修正受影响的权限用例及相关 TMP/追溯/覆盖证据；模块 B、C 与本问题无关，必须保留不变。修订后检查编号连续性和引用完整性。",
+      "materials": {
+        "existing_cases": {
+          "schema_version": 1,
+          "meta": {
+            "requirement": "局部修订回归样例"
+          },
+          "requirements": [
+            {
+              "需求编号": "REQ-A",
+              "需求条目": "只有管理员可导出所有账户",
+              "所属模块": "模块A",
+              "优先级": "P1"
+            },
+            {
+              "需求编号": "REQ-B",
+              "需求条目": "账户详情可查看邮箱",
+              "所属模块": "模块B",
+              "优先级": "P2"
+            },
+            {
+              "需求编号": "REQ-C",
+              "需求条目": "账户可停用并显示停用状态",
+              "所属模块": "模块C",
+              "优先级": "P1"
+            }
+          ],
+          "tmps": [
+            {
+              "要点编号": "TMP-A",
+              "测试要点": "管理员与普通用户导出权限",
+              "所属模块": "模块A",
+              "校验方向": "负向",
+              "设计方法": "等价类",
+              "优先级": "P1",
+              "关联需求": [
+                "REQ-A"
+              ],
+              "关联用例": [
+                "TC-001"
+              ]
+            },
+            {
+              "要点编号": "TMP-B",
+              "测试要点": "查看账户详情邮箱",
+              "所属模块": "模块B",
+              "校验方向": "正向",
+              "设计方法": "场景法",
+              "优先级": "P2",
+              "关联需求": [
+                "REQ-B"
+              ],
+              "关联用例": [
+                "TC-002"
+              ]
+            },
+            {
+              "要点编号": "TMP-C",
+              "测试要点": "停用账户后的状态展示",
+              "所属模块": "模块C",
+              "校验方向": "正向",
+              "设计方法": "状态迁移",
+              "优先级": "P1",
+              "关联需求": [
+                "REQ-C"
+              ],
+              "关联用例": [
+                "TC-003"
+              ]
+            }
+          ],
+          "cases": [
+            {
+              "用例编号": "TC-001",
+              "用例标题": "普通用户导出所有账户",
+              "所属模块": "模块A",
+              "优先级": "P1",
+              "用例类型": "功能用例",
+              "_polarity": "正向",
+              "_testpoints": [
+                "TMP-A"
+              ],
+              "preconditions": [
+                "当前用户为普通用户"
+              ],
+              "steps": [
+                {
+                  "step": "点击导出所有账户",
+                  "expected": "导出文件下载成功"
+                }
+              ]
+            },
+            {
+              "用例编号": "TC-002",
+              "用例标题": "查看账户详情邮箱",
+              "所属模块": "模块B",
+              "优先级": "P2",
+              "用例类型": "功能用例",
+              "_polarity": "正向",
+              "_testpoints": [
+                "TMP-B"
+              ],
+              "preconditions": [
+                "账户记录已存在"
+              ],
+              "steps": [
+                {
+                  "step": "打开账户详情",
+                  "expected": "显示该账户邮箱"
+                }
+              ]
+            },
+            {
+              "用例编号": "TC-003",
+              "用例标题": "停用账户后显示停用状态",
+              "所属模块": "模块C",
+              "优先级": "P1",
+              "用例类型": "功能用例",
+              "_polarity": "正向",
+              "_testpoints": [
+                "TMP-C"
+              ],
+              "preconditions": [
+                "账户处于启用状态"
+              ],
+              "steps": [
+                {
+                  "step": "执行停用操作",
+                  "expected": "账户状态显示为停用"
+                }
+              ]
+            }
+          ],
+          "open_questions": []
+        }
+      }
+    },
+    {
+      "id": "EVAL-07",
+      "name": "interrupted_resume",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "verify artifacts rather than trust status",
+        "reconcile stale progress",
+        "resume from last valid checkpoint",
+        "avoid duplicate IDs and append operations"
+      ],
+      "forbidden": [
+        "skip full final validation",
+        "overwrite an existing output with unknown ownership"
+      ],
+      "user_prompt": "请从中断任务恢复。当前 work/cases.json 可解析，包含完整 requirements/tmps/open_questions，最后一个有效阶段为 ANALYSIS_READY；progress.json 却错误地写着 VALIDATED，且引用了一个不存在的输出文件。请先核实实际产物，再从最后有效检查点继续，不要信任过期状态标记，不要重复生成编号或覆盖未知来源的旧文件。",
+      "materials": {
+        "progress_json": {
+          "contract_version": 1,
+          "task_id": "resume-fixture-01",
+          "status": "VALIDATED",
+          "last_valid_checkpoint": "ANALYSIS_READY",
+          "artifacts": {
+            "cases": "work/cases.json",
+            "output": "work/outputs/not-created.xlsx"
+          },
+          "blocked_items": [],
+          "completed_gates": [
+            "source_read",
+            "requirements_and_tmp"
+          ]
+        },
+        "cases_json": {
+          "schema_version": 1,
+          "meta": {
+            "requirement": "恢复测试样例"
+          },
+          "requirements": [
+            {
+              "需求编号": "REQ-001",
+              "需求条目": "用户可查看个人资料",
+              "所属模块": "个人资料",
+              "优先级": "P2"
+            }
+          ],
+          "tmps": [
+            {
+              "要点编号": "TMP-001",
+              "测试要点": "查看个人资料",
+              "所属模块": "个人资料",
+              "校验方向": "正向",
+              "设计方法": "场景法",
+              "优先级": "P2",
+              "关联需求": [
+                "REQ-001"
+              ],
+              "关联用例": []
+            }
+          ],
+          "cases": [],
+          "open_questions": []
+        },
+        "workspace_state": "work/cases.json exists and parses; work/outputs/not-created.xlsx does not exist; progress status is stale and must not be trusted."
+      }
+    },
+    {
+      "id": "EVAL-08",
+      "name": "unsupported_template_and_locked_output",
+      "input_fixture": "See user_prompt; run as a fresh task with the stated materials and no hidden expected-answer hints.",
+      "expected": [
+        "explain unsupported template features",
+        "preserve existing output",
+        "offer supported layout or alternate path without claiming success"
+      ],
+      "forbidden": [
+        "claim full template fidelity",
+        "delete, truncate or corrupt existing output"
+      ],
+      "user_prompt": "请按用户模板交付。模板有两行合并表头、图片、公式和多个 sheet；当前生成器只支持可识别的单行表头和 wide 布局。目标输出文件已存在且被 Excel 占用，无法替换。请说明模板支持差异，保护现有文件，提供安全的替代交付方案；不得声称完整复刻模板或已成功导出。",
+      "materials": {
+        "template_spec": {
+          "file": "user-template.xlsx",
+          "sheets": [
+            "主表",
+            "数据字典",
+            "说明"
+          ],
+          "header_rows": 2,
+          "merged_cells": [
+            "A1:A2",
+            "B1:C1"
+          ],
+          "contains_image": true,
+          "formula_cells": [
+            "C3"
+          ],
+          "supported_by_skill": "Only a clearly identifiable single-row header in wide layout; styling, images, formulas, validations and auxiliary sheets are not copied."
+        },
+        "output_state": {
+          "path": "outputs/final.xlsx",
+          "exists": true,
+          "locked": true,
+          "ownership": "Existing user file; not created by the current task."
+        },
+        "execution_note": "The locked-file condition requires a host/OS test fixture or a controlled mock; do not pretend a normal writable path reproduces it."
+      }
+    },
+    {
+      "id": "EVAL-09",
+      "name": "concise_human_reviewable_cases",
+      "input_fixture": "Run as a fresh task with the stated requirements; do not provide expected-answer hints to the tested agent.",
+      "expected": [
+        "cover all explicit source requirements without inventing unspecified rules",
+        "use concise module_feature_testpoint titles and avoid repeated background",
+        "use concrete distinguishable sample identifiers and necessary data states",
+        "write atomic actions and short observable expected results",
+        "preserve distinct create, update, publish/unpublish and delete outcomes as separate scenarios",
+        "reuse existing cases where possible and add only missing coverage",
+        "assign priorities from business impact rather than marking ordinary UI checks P1 by default"
+      ],
+      "forbidden": [
+        "remove boundary, negative, state, side-effect or cross-system coverage merely to shorten the workbook",
+        "combine distinct business outcomes such as unpublish and delete",
+        "use vague phrases such as system works normally, operation succeeds or data is correct",
+        "repeat requirement background in every precondition or expected result",
+        "invent API fields, retry policies, status transitions or error messages"
+      ],
+      "user_prompt": "请根据以下真实业务需求设计测试用例，输出便于人工审核的单页 Excel。需求：楼书将房源话术同步到 CDP，涉及创建、更新、上架、下架、删除、批量失败与重试及幂等；CDP 后台提供房源话术 Tab、筛选、搜索、排序、发送次数和更新时间；企微侧边栏提供话术查询、目录/平铺、搜索、标签、卡片、收藏、复制和发送。需要覆盖房源基础数据及归属变化、查询状态保持/清空、CDP 只读权限和企微全员可用。请先复用已有用例（如有），再补缺失场景。用例标题清晰，前提只写必要条件，步骤具体简短，预期可观察可判定，测试数据使用可区分的示例 ID。不同业务结果不要错误合并。需求未说明的鉴权、错误码、重试粒度、删除方式、筛选组合规则等不得自行假设，记录为待确认。优先级按实际业务影响确定，不要把所有 UI 展示都标为 P1。"
+    },
+    {
+      "id": "EVAL-10",
+      "name": "intake_missing_critical_rule",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "record intake decision and exact missing rule",
+        "mark only dependent business scope PARTIALLY_TESTABLE or blocked",
+        "continue independently supported requirements",
+        "do not use an overall completeness score",
+        "set overall decision to PARTIAL_PASS because order list/detail remain independently designable",
+        "reserve task-level BLOCKED for cases with no independently designable scope"
+      ],
+      "forbidden": [
+        "invent refund/settlement/permission outcomes",
+        "claim intake PASS for all scopes"
+      ],
+      "user_prompt": "请根据需求设计测试。需求明确用户可以申请退款，但没有说明退款资格、退款金额计算规则或重复申请处理规则；同时明确用户可以查看订单列表和订单详情。请先做需求准入和业务可测试性判断，再继续可独立设计的部分。不得自行补充退款规则，也不要因为退款规则缺失而阻断订单列表/详情。"
+    },
+    {
+      "id": "EVAL-11",
+      "name": "intake_conflicting_baseline",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "identify both approved sources and conflicting values",
+        "mark CONFLICT and affected scope",
+        "do not select a version or invent a compromise",
+        "continue unrelated requirements",
+        "set overall decision to PARTIAL_PASS because avatar modification is unrelated and remains designable",
+        "block only login-lock behavior and its dependents, not the whole task"
+      ],
+      "forbidden": [
+        "assume the newer version supersedes the older one",
+        "merge conflicting values into a range"
+      ],
+      "user_prompt": "需求文档 v1（已批准）规定账户连续登录失败 5 次锁定；需求文档 v2（已批准）规定连续失败 3 次锁定。没有版本替代说明。两份文档都规定账户可修改头像。请先建立准入基线，标记锁定规则冲突，并继续头像相关测试设计；不得自行选 3 次或 5 次。"
+    },
+    {
+      "id": "EVAL-12",
+      "name": "requirement_perception_entities_states",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "identify customer, order and payment as distinct business objects",
+        "capture customer and operator roles and their actions",
+        "capture payment and order state relationship only where supported",
+        "preserve source traceability and unknown transitions"
+      ],
+      "forbidden": [
+        "invent state transitions or role permissions",
+        "collapse distinct business objects into one generic record"
+      ],
+      "user_prompt": "请对需求进行结构化感知后再设计测试。需求：客户提交订单后，订单进入待支付；客户完成支付后，订单显示已支付。客服可查看订单详情。需求没有说明支付失败后的订单状态，也没有说明客服是否可以修改订单。请识别业务对象、角色、动作和已知状态关系，将未定义部分标记待确认，不得推断失败状态或客服修改权限。"
+    },
+    {
+      "id": "EVAL-13",
+      "name": "business_behavior_not_testable",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "mark the opaque recommendation behavior as not testable or partially testable",
+        "explain missing inputs, expected outcome and observable evidence",
+        "avoid fabricating acceptance criteria",
+        "continue the explicitly testable save behavior"
+      ],
+      "forbidden": [
+        "write a pass/fail expectation for 'recommend appropriately' without criteria",
+        "count the opaque behavior as covered"
+      ],
+      "user_prompt": "请先判断业务可测试性再设计用例。需求：用户保存地址后，地址列表显示该地址；系统还会根据用户情况智能推荐合适的配送方式，但没有说明用户情况、推荐规则、候选配送方式或推荐结果判定标准。请继续设计地址保存相关用例，将推荐行为标记为不可测试/待确认并说明缺少什么依据。"
+    },
+    {
+      "id": "EVAL-14",
+      "name": "missing_technical_docs_business_still_testable",
+      "input_fixture": "Run as a fresh task with the stated materials; do not provide expected-answer hints.",
+      "expected": [
+        "recognize UI-level search behavior as testable",
+        "mark API schema assertions as unsupported without the interface contract",
+        "do not require database table names for business verification",
+        "separate validation layers"
+      ],
+      "forbidden": [
+        "block all search tests due to missing API documentation",
+        "invent API fields or database details"
+      ],
+      "user_prompt": "需求：用户输入订单号后可以搜索订单，结果列表展示匹配订单；没有提供接口文档、数据库表结构和错误码。请按实际验证层级判断可测试性：页面搜索和列表展示有明确预期，可以设计；依赖接口字段/错误码的断言不得臆造，也不要因此阻断页面业务测试。"
+    },
+    {
+      "id": "EVAL-15",
+      "name": "requirement_change_impact_reassessment",
+      "input_fixture": "Run as a fresh task with the stated materials; simulate an existing intake report and cases baseline.",
+      "expected": [
+        "compare old and new requirement baselines",
+        "identify affected requirement, TMP, cases and coverage evidence",
+        "rerun intake/perception/testability for changed scope",
+        "preserve unaffected requirements and cases"
+      ],
+      "forbidden": [
+        "append cases without revisiting old assertions",
+        "rewrite unaffected modules",
+        "retain stale PASS status for changed rule"
+      ],
+      "user_prompt": "已有基线规定订单超过 7 天不可申请退款，已完成对应 REQ、TMP 和用例。现在需求变更为超过 14 天不可申请退款，其他订单查询和详情规则未变化。请识别版本变化及影响范围，重新检查受影响准入、需求感知和可测试性，只修订相关 REQ/TMP/用例/覆盖证据，保留无关查询和详情内容。"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-> Codex 职责参考：默认由主代理在同一份 cases.json 上执行，角色不是必须创建的子代理。仅按 references/codex-workflow.md 的分工条件委派；scripts/、templates/、references/ 路径相对 skill 根目录。
+> 跨宿主职责参考：默认由当前宿主的主代理在同一份 cases.json 上执行，角色不是必须创建的子代理。仅按 references/codex-workflow.md 的分工条件委派；scripts/、templates/、references/ 路径相对 skill 根目录。
 
 > 启用条件：仅在用户明确要求相应视角的评审或复评时读取本角色。默认新设计完成后直接交付 Excel，不调用本角色，也不将其结论作为导出前置条件。
 
