@@ -15,6 +15,7 @@ evals/README.md
 evals/scenarios.json
 provenance/README.source.md
 references/agent-execution-contract.md
+references/requirement-intake-and-testability.md
 references/autonomous-delivery.md
 references/claude-code-runtime.md
 references/codex-runtime.md
