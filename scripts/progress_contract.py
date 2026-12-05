@@ -6,7 +6,7 @@ from pathlib import Path
 from intake_contract import validate_intake
 STAGES=("SOURCE_READY","ANALYSIS_READY","DESIGN_READY","VALIDATED","EXPORTED","DELIVERED")
 STAGE_INDEX={s:i for i,s in enumerate(STAGES)}
-GATES={"SOURCE_READY":{"source_read","intake_pass","intake_partial_pass","requirement_perception","business_testability"},"ANALYSIS_READY":{"requirements_and_tmp"},"DESIGN_READY":{"case_design","coverage_traceability"},"VALIDATED":{"structural_validation","semantic_review"},"EXPORTED":{"export_verified"},"DELIVERED":{"delivery_confirmed"}}
+GATES={"SOURCE_READY":{"source_read","requirement_perception","business_testability"},"ANALYSIS_READY":{"requirements_and_tmp"},"DESIGN_READY":{"case_design","coverage_traceability"},"VALIDATED":{"structural_validation","semantic_review"},"EXPORTED":{"export_verified"},"DELIVERED":{"delivery_confirmed"}}
 def _json_artifact(base,artifacts,name,errors):
  rel=artifacts.get(name)
  if not isinstance(rel,str) or not rel.strip(): errors.append(f"stage requires artifacts.{name}"); return None
@@ -67,8 +67,8 @@ def validate_progress(data,root):
   cases=_json_artifact(base,artifacts,"cases",errors) if effective>=1 else None
   if intake is not None:
    errors.extend("intake_report: "+e for e in validate_intake(intake,cases))
-   gate={"PASS":"intake_pass","PARTIAL_PASS":"intake_partial_pass"}.get(intake.get("decision"))
-   if gate and gate not in gates: errors.append(f"intake decision requires completed_gates: {gate}")
+   gate={"PASS":"intake_pass","PARTIAL_PASS":"intake_partial_pass","BLOCKED":"intake_blocked"}.get(intake.get("decision"))
+   if gate and gate not in gates: errors.append(f"intake decision requires completed_gates: {gate}")\n   if effective>=1 and intake.get("decision")=="BLOCKED": errors.append("BLOCKED intake cannot advance to ANALYSIS_READY")
   if effective>=1 and isinstance(cases,dict):
    for key in ("requirements","tmps","cases","open_questions"):
     if not isinstance(cases.get(key),list): errors.append(f"ANALYSIS_READY requires cases.{key} array")

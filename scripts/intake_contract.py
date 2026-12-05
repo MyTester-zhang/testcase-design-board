@@ -20,14 +20,14 @@ def validate_intake(report,cases=None):
     if not isinstance(report,dict): return ["intake report must be a JSON object"]
     if report.get("contract_version")!=1 or isinstance(report.get("contract_version"),bool): errors.append("contract_version must be integer 1")
     decision=report.get("decision")
-    if decision not in DECISIONS: errors.append("decision must be PASS, PARTIAL_PASS or BLOCKED")
+    if not isinstance(decision,str) or decision not in DECISIONS: errors.append("decision must be PASS, PARTIAL_PASS or BLOCKED")
     sources=_items(report.get("sources"),"sources",errors)
     for i,x in enumerate(sources,1):
         if not any(isinstance(x.get(k),str) and x[k].strip() for k in ("name","path","uri","source")): errors.append(f"sources[{i}] needs name/path/uri/source")
     check=report.get("source_check")
     if not isinstance(check,dict): errors.append("source_check must be an object")
     else:
-        if check.get("status") not in {"PASS","PARTIAL","BLOCKED"}: errors.append("source_check.status must be PASS, PARTIAL or BLOCKED")
+        if not isinstance(check.get("status"),str) or check.get("status") not in {"PASS","PARTIAL","BLOCKED"}: errors.append("source_check.status must be PASS, PARTIAL or BLOCKED")
         if not isinstance(check.get("unreadable_sections",[]),list): errors.append("source_check.unreadable_sections must be an array")
     baseline=report.get("baseline")
     if not isinstance(baseline,dict): errors.append("baseline must be an object")
@@ -45,9 +45,9 @@ def validate_intake(report,cases=None):
         if not isinstance(rid,str) or not rid.strip(): errors.append(f"testability[{i}].requirement_id must be non-empty")
         elif rid in test_ids: errors.append(f"duplicate testability requirement_id: {rid}")
         else: test_ids.add(rid)
-        if state not in TESTABILITY: errors.append(f"testability[{i}].status is invalid")
+        if not isinstance(state,str) or state not in TESTABILITY: errors.append(f"testability[{i}].status is invalid")
         for k in ("preconditions","inputs_and_actions","expected_outcome","observable_evidence"):
-            if x.get(k) not in KNOWLEDGE: errors.append(f"testability[{i}].{k} must be a knowledge status")
+            if not isinstance(x.get(k),str) or x.get(k) not in KNOWLEDGE: errors.append(f"testability[{i}].{k} must be a knowledge status")
         if state=="NOT_TESTABLE" and not (isinstance(x.get("blocked_reason"),str) and x["blocked_reason"].strip()):
             errors.append(f"testability[{i}] NOT_TESTABLE requires blocked_reason")
     blocked=_items(report.get("blocked_scopes"),"blocked_scopes",errors); blocked_ids=set()

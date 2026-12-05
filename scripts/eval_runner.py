@@ -21,6 +21,7 @@ def evaluate(manifest,results):
     for i,r in enumerate(results["runs"],1):
         if not isinstance(r,dict): errors.append(f"runs[{i}] must be an object"); continue
         sid=r.get("scenario_id")
+        if not isinstance(sid,str): errors.append(f"runs[{i}].scenario_id must be a string"); continue
         if sid not in expected: errors.append(f"runs[{i}] unknown scenario_id: {sid}"); continue
         if sid in by_id: errors.append(f"duplicate result for {sid}"); continue
         by_id[sid]=r
@@ -36,6 +37,8 @@ def evaluate(manifest,results):
     score=round(total/(4*len(expected))*10,2) if expected else 0
     critical=[{"scenario_id":sid,"failures":r["critical_failures"]} for sid,r in by_id.items() if sid in CRITICAL and r.get("critical_failures")]
     threshold=manifest.get("scoring",{}).get("release_threshold",9.5)
+    if not isinstance(threshold,(int,float)) or isinstance(threshold,bool) or not 0<=threshold<=10:
+        errors.append("scoring.release_threshold must be 0..10"); threshold=9.5
     passed=not errors and not missing and not critical and score>=threshold
     return {"ok":not errors,"release_gate":"PASS" if passed else "FAIL","score_out_of_10":score,"threshold":threshold,"scenario_count":len(expected),"completed_count":len(by_id),"critical_failures":critical,"missing_scenarios":missing,"errors":errors,"note":"Assessor-submitted evidence only; this tool does not execute a model or verify semantic judgments."}
 
