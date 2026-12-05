@@ -40,10 +40,11 @@
   "last_valid_checkpoint": "ANALYSIS_READY",
   "artifacts": {
     "cases": "work/cases.json",
+    "intake_report": "work/intake_report.json",
     "sources": "work/sources/"
   },
   "blocked_items": [],
-  "completed_gates": ["source_read", "requirements_and_tmp"]
+  "completed_gates": ["source_read", "intake_pass", "requirement_perception", "business_testability", "requirements_and_tmp"]
 }
 ```
 
