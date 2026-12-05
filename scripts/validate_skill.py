@@ -123,6 +123,8 @@ def main() -> int:
                 errors.append("eval_contract: scenarios must be a non-empty array")
             elif len({s.get("id") for s in scenarios if isinstance(s, dict)}) != len(scenarios):
                 errors.append("eval_contract: scenario IDs must be unique")
+            elif not {f"EVAL-{index:02d}" for index in range(1, 16)}.issubset({s.get("id") for s in scenarios if isinstance(s, dict)}):
+                errors.append("eval_contract: scenarios EVAL-01 through EVAL-15 are required")
             else:
                 for index, scenario in enumerate(scenarios, 1):
                     if not isinstance(scenario.get("user_prompt"), str) or not scenario["user_prompt"].strip():
