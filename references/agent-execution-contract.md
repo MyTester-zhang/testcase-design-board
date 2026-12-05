@@ -17,7 +17,9 @@
 | `EXPORTED` | 输出文件已生成并重新打开核验，布局/表头/sheet/状态符合契约 | 交付文件路径、文件核验摘要 |
 | `DELIVERED` | 用户可访问的交付位置已确认，限制和未决项已说明 | 交付摘要 |
 
-`completed_gates` 对新设计至少区分 `source_read`、`intake_pass`（或 `intake_partial_pass`）、`requirement_perception`、`business_testability` 和 `requirements_and_tmp`；仅记录实际完成的门禁，不能用一个总的 `source_read` 代替准入与可测试性检查。\n\n`BLOCKED` 是可从任意状态进入的暂停标记，不是完成状态。记录阻断原因、受影响 REQ/TMP/覆盖格、所需输入和可继续的独立范围。不得将未读取、待确认、未核验或未导出的事项伪装成已完成。
+`completed_gates` 对新设计至少区分 `source_read`、`intake_pass`（或 `intake_partial_pass`）、`requirement_perception`、`business_testability` 和 `requirements_and_tmp`；仅记录实际完成的门禁，不能用一个总的 `source_read` 代替准入与可测试性检查。
+
+`BLOCKED` 是可从任意状态进入的暂停标记，不是完成状态。记录阻断原因、受影响 REQ/TMP/覆盖格、所需输入和可继续的独立范围。不得将未读取、待确认、未核验或未导出的事项伪装成已完成。
 
 ## 2. 检查点与恢复
 
@@ -45,7 +47,15 @@
 }
 ```
 
-## 3. 准入、感知与可测试性门禁\n\n新设计必须先执行 [需求准入、需求感知与业务可测试性](requirement-intake-and-testability.md)。`SOURCE_READY` 不再表示“文件读完即可”，而表示来源和准入判断均已形成可追溯记录。准入结果为 PARTIAL_PASS 时，只将直接依赖缺失/冲突规则的 REQ/TMP/coverage scope 记入 blocked_items；独立明确范围继续。\n\n需求感知结果应覆盖适用的对象、角色、动作、流程、规则、数据、状态和依赖，并保留来源位置。业务可测试性判断必须检查前置条件、输入/动作、预期业务结果、可观察证据和判定性；不强制所有需求提供接口或数据库资料。TESTABLE、PARTIALLY_TESTABLE、NOT_TESTABLE 的判断及原因写入 intake_report，并与 cases.json 中的 REQ/TMP 对齐。\n\n需求版本或正文变化时，重新执行受影响来源/准入/感知/可测试性检查，再回退到最早受影响的下游检查点；不得只追加新用例而不检查旧覆盖和追溯。\n\n## 4. UNKNOWN、冲突与部分继续
+## 3. 准入、感知与可测试性门禁
+
+新设计必须先执行 [需求准入、需求感知与业务可测试性](requirement-intake-and-testability.md)。`SOURCE_READY` 不再表示“文件读完即可”，而表示来源和准入判断均已形成可追溯记录。准入结果为 PARTIAL_PASS 时，只将直接依赖缺失/冲突规则的 REQ/TMP/coverage scope 记入 blocked_items；独立明确范围继续。
+
+需求感知结果应覆盖适用的对象、角色、动作、流程、规则、数据、状态和依赖，并保留来源位置。业务可测试性判断必须检查前置条件、输入/动作、预期业务结果、可观察证据和判定性；不强制所有需求提供接口或数据库资料。TESTABLE、PARTIALLY_TESTABLE、NOT_TESTABLE 的判断及原因写入 intake_report，并与 cases.json 中的 REQ/TMP 对齐。
+
+需求版本或正文变化时，重新执行受影响来源/准入/感知/可测试性检查，再回退到最早受影响的下游检查点；不得只追加新用例而不检查旧覆盖和追溯。
+
+## 4. UNKNOWN、冲突与部分继续
 
 将信息分成三类，不混用：
 
@@ -76,7 +86,8 @@
 
 只有同时满足以下条件，才可报告“完成”：
 
-1. 来源读取范围和限制明确，准入决策与需求基线已记录；\n2. 需求感知和业务可测试性判断已完成，阻断范围及未决事项可追溯；
+1. 来源读取范围和限制明确，准入决策与需求基线已记录；
+2. 需求感知和业务可测试性判断已完成，阻断范围及未决事项可追溯；
 3. REQ/TMP/用例/疑点四个清单存在，追溯边有效；
 4. coverage_contract 启用时，每个声明格均有真实步骤证据、待确认依据或有效排除依据；
 5. 原文→范围、范围→步骤两遍语义核对已完成；
